@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Biểu tượng Tìm hiểu cháy rừng và cách phòng tránh">
+  <rect x="2" y="2" width="60" height="60" rx="6" fill="#F8F6EF" stroke="#1F4632" stroke-width="2.5"/>
+  <!-- Cây thông nét mảnh -->
+  <polygon points="26,12 14,29 21,29 12,42 22,42 22,52 30,52 30,42 40,42 31,29 38,29" fill="none" stroke="#1F4632" stroke-width="2.4" stroke-linejoin="round"/>
+  <line x1="8" y1="52" x2="56" y2="52" stroke="#2B3F33" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Đốm lửa màu ember -->
+  <path d="M46 29 C49 34, 53 38, 52 44 C51.5 47.5, 48.5 50, 45.5 50 C42.5 50, 40 47.5, 40 44.5 C40 40.5, 43 37.5, 43.5 34.5 C44.5 36.5, 46 37.5, 46 34.5 Z" fill="#C8572B" stroke="#1F4632" stroke-width="1.5" stroke-linejoin="round"/>
+</svg>

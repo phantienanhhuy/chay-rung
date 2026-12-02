@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thử tình huống (Mô phỏng) — Tìm hiểu cháy rừng và cách phòng tránh</title>
+  <meta name="description" content="Mô phỏng tương tác automat tế bào trên lưới 80x50: điều chỉnh nhiệt độ, độ ẩm không khí, gió, lớp lá/cỏ và so sánh A/B chỉ thay đổi một yếu tố.">
+  <meta property="og:title" content="Thử tình huống mô phỏng cháy rừng — STEM Công nghệ 12">
+  <meta property="og:description" content="So sánh A/B đồng bộ cùng seed và bản đồ để quan sát vì sao lửa chỉ cháy mặt đất hay leo lên cháy tán cây.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script defer src="assets/data/content.js"></script>
+  <script defer src="assets/js/main.js"></script>
+  <script defer src="assets/js/glossary.js"></script>
+  <script defer src="assets/js/simulation.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Chuyển thẳng tới nội dung chính</a>
+
+  <div class="reading-progress" aria-hidden="true">
+    <div id="reading-progress-bar" class="reading-progress__bar"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="3" y="3" width="58" height="58" rx="4" fill="#F8F6EF" stroke="#1F4632" stroke-width="2.5"/>
+          <polygon points="27,13 15,29 22,29 13,42 23,42 23,51 31,51 31,42 41,42 32,29 39,29" fill="none" stroke="#1F4632" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M46 30 C49 34, 52 38, 51 44 C50.5 47, 48 49, 45.5 49 C43 49, 40.5 47, 40.5 44 C40.5 40.5, 43 37.5, 43.5 35 C44.5 37, 46 37.5, 46 35 Z" fill="#C8572B" stroke="#1F4632" stroke-width="1.4"/>
+        </svg>
+        <span class="brand__text">
+          <span>Tìm hiểu cháy rừng</span>
+          <span class="brand__sub">STEM Công nghệ 12 · 12 Tin LN</span>
+        </span>
+      </a>
+
+      <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+        <span>Danh mục</span>
+      </button>
+
+      <nav id="site-nav" class="site-nav" aria-label="Điều hướng chính">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Trang chủ</a></li>
+          <li><a class="nav-link" href="cay-va-vat-lieu.html">Cây và vật liệu cháy</a></li>
+          <li><a class="nav-link is-active" href="thu-tinh-huong.html" aria-current="page">Thử tình huống</a></li>
+          <li><a class="nav-link" href="ve-du-an.html">Về dự án</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-banner">
+      <div class="container">
+        <span class="section-kicker">Mục tiêu 4 · Phòng thí nghiệm tương tác</span>
+        <h1>Thử tình huống mô phỏng cháy rừng</h1>
+        <p>
+          <strong>Nguyên tắc sư phạm:</strong> <em>Mỗi ví dụ chỉ thay đổi một yếu tố để dễ so sánh.</em> Bạn có thể tự thử điều kiện ở chế độ Mô phỏng đơn hoặc bật chế độ <strong>So sánh A/B</strong> để khóa toàn bộ các yếu tố còn lại trên cùng một khu rừng.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Ứng dụng mô phỏng cháy rừng">
+      <div id="sim-app" class="container">
+        <!-- Thanh chế độ & 5 kịch bản mẫu -->
+        <div class="card" style="margin-bottom:20px;">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px;">
+            <div>
+              <strong style="color:var(--forest);">Chọn chế độ thử nghiệm:</strong>
+              <div class="mode-switch" role="group" aria-label="Chế độ mô phỏng" style="margin-left:8px;">
+                <button type="button" id="mode-single" aria-pressed="true">Mô phỏng đơn</button>
+                <button type="button" id="mode-ab" aria-pressed="false">So sánh A/B (đổi 1 yếu tố)</button>
+              </div>
+            </div>
+            <span class="risk-disclaimer" style="margin:0;">Thông số giả định nhằm minh họa nguyên lí trong tài liệu <a href="ve-du-an.html#ref-1">[1]</a>, <a href="ve-du-an.html#ref-2">[2]</a>, <a href="ve-du-an.html#ref-5">[5]</a>.</span>
+          </div>
+
+          <div>
+            <div style="font-size:0.86rem; font-weight:700; color:var(--forest); margin-bottom:8px;">Kịch bản mẫu nạp nhanh (tự chuyển sang chế độ A/B):</div>
+            <div id="preset-bar" class="preset-bar"></div>
+            <p id="preset-note" style="margin:0; font-size:0.86rem; color:var(--muted);">
+              Chọn một kịch bản mẫu ở trên hoặc tự điều chỉnh 4 thông số bên dưới.
+            </p>
+          </div>
+        </div>
+
+        <div class="sim-layout">
+          <!-- Cột điều khiển bên trái -->
+          <aside class="sim-sidebar" aria-label="Bảng điều khiển thông số">
+            <!-- Hộp chọn 1 yếu tố khác nhau trong A/B -->
+            <div id="ab-controls-box" class="ab-diff-box" hidden>
+              <label for="ab-diff-select" style="display:block; font-weight:700; font-size:0.9rem; color:var(--forest); margin-bottom:6px;">
+                Yếu tố muốn thay đổi giữa A và B:
+              </label>
+              <select id="ab-diff-select" style="width:100%; padding:8px; border:1px solid var(--line); border-radius:2px; background:var(--surface);">
+                <option value="wind">Mức gió</option>
+                <option value="fuelMoisture">Tình trạng lớp lá / cỏ</option>
+                <option value="continuity">Mức độ liên tục của lớp phủ</option>
+                <option value="ladder">Thang nhiên liệu (cây bụi, cành thấp)</option>
+                <option value="humidity">Độ ẩm không khí (%)</option>
+                <option value="temp">Nhiệt độ không khí (°C)</option>
+              </select>
+              <div id="ab-variant-controls" class="ab-compare-pair"></div>
+              <p style="margin:8px 0 0; font-size:0.78rem; color:var(--text);">
+                Các thông số có biểu tượng ổ khóa bên dưới được giữ giống hệt nhau ở cả A và B.
+              </p>
+            </div>
+
+            <!-- 4 thông số chính -->
+            <div class="card">
+              <h2 class="card__title">4 thông số chính</h2>
+
+              <!-- 1. Nhiệt độ không khí -->
+              <div class="control-group">
+                <div class="control-head">
+                  <label class="control-label" for="ctrl-temp">
+                    Nhiệt độ không khí
+                    <button type="button" class="info-tip-btn" data-tip-target="tip-temp" aria-expanded="false" aria-label="Giải thích nhiệt độ không khí">i</button>
+                    <span class="lock-badge" data-lock-for="temp" hidden>&#128274; Khóa A=B</span>
+                  </label>
+                  <span id="val-temp" class="control-value">32°C</span>
+                </div>
+                <p id="tip-temp" class="info-tip-text" hidden>Mức nóng của môi trường, làm tăng tốc độ bay hơi ẩm của lá và cỏ khô dưới tán rừng.</p>
+                <input id="ctrl-temp" type="range" min="15" max="42" step="1" value="32">
+              </div>
+
+              <!-- 2. Độ ẩm không khí -->
+              <div class="control-group">
+                <div class="control-head">
+                  <label class="control-label" for="ctrl-humidity">
+                    Độ ẩm không khí
+                    <button type="button" class="info-tip-btn" data-tip-target="tip-humidity" aria-expanded="false" aria-label="Giải thích độ ẩm không khí">i</button>
+                    <span class="lock-badge" data-lock-for="humidity" hidden>&#128274; Khóa A=B</span>
+                  </label>
+                  <span id="val-humidity" class="control-value">45%</span>
+                </div>
+                <p id="tip-humidity" class="info-tip-text" hidden>Độ khô hay ẩm của không khí xung quanh; đây là đại lượng riêng biệt với độ ẩm bên trong lá và cành.</p>
+                <input id="ctrl-humidity" type="range" min="15" max="95" step="1" value="45">
+              </div>
+
+              <!-- 3. Mức gió & 8 hướng gió -->
+              <div class="control-group">
+                <div class="control-head">
+                  <span class="control-label">
+                    Mức gió &amp; hướng gió
+                    <button type="button" class="info-tip-btn" data-tip-target="tip-wind" aria-expanded="false" aria-label="Giải thích mức gió">i</button>
+                    <span class="lock-badge" data-lock-for="wind" hidden>&#128274; Khóa A=B</span>
+                  </span>
+                  <span id="val-wind" class="control-value">Nhẹ</span>
+                </div>
+                <p id="tip-wind" class="info-tip-text" hidden>Minh họa khả năng cháy lan khi đã có lửa: gió càng mạnh, lửa càng lan nhanh về phía xuôi gió và khó khống chế hơn.</p>
+                <div class="seg-group" role="group" aria-label="Chọn mức gió">
+                  <button type="button" class="seg-btn" data-wind="0" aria-pressed="false">Lặng</button>
+                  <button type="button" class="seg-btn" data-wind="1" aria-pressed="true">Nhẹ</button>
+                  <button type="button" class="seg-btn" data-wind="2" aria-pressed="false">Vừa</button>
+                  <button type="button" class="seg-btn" data-wind="3" aria-pressed="false">Mạnh</button>
+                </div>
+
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:10px;">
+                  <span style="font-size:0.82rem; color:var(--muted);">Hướng gió thổi tới:</span>
+                  <div class="compass-grid" role="group" aria-label="Chọn 8 hướng gió">
+                    <button type="button" class="compass-btn" data-wind-dir="NW" aria-pressed="false" title="Tây Bắc">&#8598;</button>
+                    <button type="button" class="compass-btn" data-wind-dir="N" aria-pressed="false" title="Bắc">&#8593;</button>
+                    <button type="button" class="compass-btn" data-wind-dir="NE" aria-pressed="false" title="Đông Bắc">&#8599;</button>
+                    <button type="button" class="compass-btn" data-wind-dir="W" aria-pressed="false" title="Tây">&#8592;</button>
+                    <div class="compass-center" aria-hidden="true">Gió</div>
+                    <button type="button" class="compass-btn" data-wind-dir="E" aria-pressed="true" title="Đông">&#8594;</button>
+                    <button type="button" class="compass-btn" data-wind-dir="SW" aria-pressed="false" title="Tây Nam">&#8601;</button>
+                    <button type="button" class="compass-btn" data-wind-dir="S" aria-pressed="false" title="Nam">&#8595;</button>
+                    <button type="button" class="compass-btn" data-wind-dir="SE" aria-pressed="false" title="Đông Nam">&#8600;</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 4. Tình trạng lớp lá / cỏ -->
+              <div class="control-group">
+                <div class="control-head">
+                  <span class="control-label">
+                    Tình trạng lớp lá / cỏ
+                    <button type="button" class="info-tip-btn" data-tip-target="tip-fuel" aria-expanded="false" aria-label="Giải thích tình trạng lớp lá cỏ">i</button>
+                    <span class="lock-badge" data-lock-for="fuelMoisture" hidden>&#128274; Khóa A=B</span>
+                  </span>
+                  <span id="val-fuel" class="control-value">Hơi khô</span>
+                </div>
+                <p id="tip-fuel" class="info-tip-text" hidden>Cho biết độ ẩm thực tế của vật liệu trên mặt đất (ẩm hay khô), quyết định khả năng bắt cháy ban đầu.</p>
+                <div class="seg-group seg-group--3" role="group" aria-label="Chọn tình trạng lớp lá cỏ">
+                  <button type="button" class="seg-btn" data-fuel="0" aria-pressed="false">Ẩm</button>
+                  <button type="button" class="seg-btn" data-fuel="1" aria-pressed="true">Hơi khô</button>
+                  <button type="button" class="seg-btn" data-fuel="2" aria-pressed="false">Rất khô</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tuỳ chọn nâng cao (mặc định ẩn trong <details>) -->
+            <details class="advanced-details">
+              <summary>Tuỳ chọn nâng cao (loại rừng, độ liên tục, thang nhiên liệu, độ dốc)</summary>
+              <div class="advanced-details__body">
+                <div class="control-group">
+                  <div class="control-head">
+                    <label class="control-label" for="ctrl-forest">
+                      Loại rừng
+                      <button type="button" class="info-tip-btn" data-tip-target="tip-forest" aria-expanded="false" aria-label="Giải thích loại rừng">i</button>
+                    </label>
+                  </div>
+                  <p id="tip-forest" class="info-tip-text" hidden>Thông và bạch đàn chứa nhựa/tinh dầu dễ cháy hơn keo, đồng thời dễ chuyển sang cháy tán khi có thang nhiên liệu.</p>
+                  <select id="ctrl-forest" style="width:100%; padding:8px; border:1px solid var(--line); border-radius:2px; background:var(--surface);">
+                    <option value="pine">Rừng thông (nhiều lá kim &amp; nhựa)</option>
+                    <option value="eucalyptus">Rừng bạch đàn (vỏ bong &amp; tinh dầu)</option>
+                    <option value="acacia">Rừng keo (lá giả &amp; cỏ dưới tán)</option>
+                  </select>
+                </div>
+
+                <div class="control-group">
+                  <div class="control-head">
+                    <span class="control-label">
+                      Mức độ liên tục lớp phủ
+                      <button type="button" class="info-tip-btn" data-tip-target="tip-cont" aria-expanded="false" aria-label="Giải thích độ liên tục">i</button>
+                      <span class="lock-badge" data-lock-for="continuity" hidden>&#128274; Khóa A=B</span>
+                    </span>
+                  </div>
+                  <p id="tip-cont" class="info-tip-text" hidden>Lớp phủ rời rạc có khoảng đất trống ngắt quãng; lớp phủ liền mạch giúp lửa truyền nhiệt liên tục qua mọi ô.</p>
+                  <div class="seg-group seg-group--3" role="group" aria-label="Chọn mức độ liên tục lớp phủ">
+                    <button type="button" class="seg-btn" data-continuity="0" aria-pressed="false">Rời rạc</button>
+                    <button type="button" class="seg-btn" data-continuity="1" aria-pressed="true">Trung bình</button>
+                    <button type="button" class="seg-btn" data-continuity="2" aria-pressed="false">Liền mạch</button>
+                  </div>
+                </div>
+
+                <div class="control-group">
+                  <div class="control-head">
+                    <span class="control-label">
+                      Có thang nhiên liệu
+                      <button type="button" class="info-tip-btn" data-tip-target="tip-ladder" aria-expanded="false" aria-label="Giải thích thang nhiên liệu">i</button>
+                      <span class="lock-badge" data-lock-for="ladder" hidden>&#128274; Khóa A=B</span>
+                    </span>
+                  </div>
+                  <p id="tip-ladder" class="info-tip-text" hidden>Cây bụi, cây non và cành thấp bắc cầu đưa lửa từ mặt đất leo lên tán cây cao.</p>
+                  <div class="seg-group seg-group--2" role="group" aria-label="Chọn có hoặc không có thang nhiên liệu">
+                    <button type="button" class="seg-btn" data-ladder="false" aria-pressed="true">Không</button>
+                    <button type="button" class="seg-btn" data-ladder="true" aria-pressed="false">Có</button>
+                  </div>
+                </div>
+
+                <div class="control-group">
+                  <div class="control-head">
+                    <span class="control-label">
+                      Độ dốc địa hình
+                      <button type="button" class="info-tip-btn" data-tip-target="tip-slope" aria-expanded="false" aria-label="Giải thích độ dốc">i</button>
+                    </span>
+                  </div>
+                  <p id="tip-slope" class="info-tip-text" hidden>Chế độ dốc lên (hướng lên phía trên bản đồ) làm lửa truyền nhiệt và lan nhanh hơn về phía đỉnh dốc.</p>
+                  <div class="seg-group seg-group--2" role="group" aria-label="Chọn độ dốc">
+                    <button type="button" class="seg-btn" data-slope="flat" aria-pressed="true">Đất bằng</button>
+                    <button type="button" class="seg-btn" data-slope="uphill" aria-pressed="false">Dốc lên (↑)</button>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <!-- Chỉ số nguy cơ cháy 0-100 & cấp I-V -->
+            <div class="risk-card" aria-labelledby="risk-heading">
+              <h2 id="risk-heading" class="card__title" style="margin-bottom:10px;">Chỉ số nguy cơ cháy (minh họa)</h2>
+              <div class="risk-meter-row">
+                <svg class="risk-gauge-svg" viewBox="0 0 120 72" width="120" height="72" role="img" aria-label="Đồng hồ bán nguyệt biểu thị chỉ số nguy cơ cháy">
+                  <!-- 5 cung cấp độ I-V -->
+                  <path d="M12 60 A48 48 0 0 1 21 32" fill="none" stroke="#3E6B52" stroke-width="10"/>
+                  <path d="M21 32 A48 48 0 0 1 45 14" fill="none" stroke="#80A44B" stroke-width="10"/>
+                  <path d="M45 14 A48 48 0 0 1 75 14" fill="none" stroke="#E3A33B" stroke-width="10"/>
+                  <path d="M75 14 A48 48 0 0 1 99 32" fill="none" stroke="#C8572B" stroke-width="10"/>
+                  <path d="M99 32 A48 48 0 0 1 108 60" fill="none" stroke="#9B2C1F" stroke-width="10"/>
+                  <g id="risk-needle" transform="rotate(0 60 60)">
+                    <polygon points="57,60 60,18 63,60" fill="#1E2A23"/>
+                  </g>
+                  <circle cx="60" cy="60" r="5" fill="#1F4632"/>
+                </svg>
+                <div>
+                  <div id="risk-badge" class="risk-level-badge">Cấp III – Cao</div>
+                  <div id="risk-score" style="font-size:1.4rem; font-weight:800; color:var(--forest);">57 / 100</div>
+                </div>
+              </div>
+
+              <div class="risk-bar-track" aria-hidden="true">
+                <div id="risk-bar-marker" class="risk-bar-marker" style="left:57%;"></div>
+              </div>
+
+              <p id="risk-ab-summary" hidden style="font-size:0.84rem; margin:6px 0;"></p>
+              <p class="risk-disclaimer">Công thức chỉ mang tính minh họa nguyên lí, không phải công thức dự báo chính thức.</p>
+              <ul id="risk-explanations" class="risk-explanations"></ul>
+            </div>
+          </aside>
+
+          <!-- Khu vực mô phỏng Canvas + Thống kê + Biểu đồ bên phải -->
+          <div>
+            <div class="sim-toolbar">
+              <div class="sim-toolbar__group">
+                <button type="button" id="btn-sim-ignite" class="btn btn--ember">Châm lửa</button>
+                <button type="button" id="btn-sim-toggle" class="btn btn--primary">Bắt đầu</button>
+                <button type="button" id="btn-sim-reset" class="btn">Đặt lại</button>
+                <button type="button" id="btn-sim-newmap" class="btn">Tạo rừng mới</button>
+              </div>
+              <div class="sim-toolbar__group">
+                <span style="font-size:0.84rem; font-weight:600; color:var(--muted);">Tốc độ:</span>
+                <button type="button" class="seg-btn" data-speed="1" aria-pressed="true" style="padding:5px 10px;">1×</button>
+                <button type="button" class="seg-btn" data-speed="2" aria-pressed="false" style="padding:5px 10px;">2×</button>
+                <button type="button" class="seg-btn" data-speed="4" aria-pressed="false" style="padding:5px 10px;">4×</button>
+              </div>
+            </div>
+
+            <div id="sim-canvases" class="sim-canvases">
+              <div class="canvas-panel">
+                <div class="canvas-panel__head">
+                  <h2 id="canvas-title-a" class="canvas-panel__title">Bản đồ khu rừng mô phỏng</h2>
+                </div>
+                <div class="canvas-wrap">
+                  <canvas id="sim-canvas-a" class="sim-canvas" width="640" height="400" aria-label="Bản đồ mô phỏng cháy rừng A, bấm hoặc chạm để châm lửa"></canvas>
+                </div>
+                <p class="canvas-hint">Mẹo: Bấm hoặc chạm vào bất kỳ điểm nào trên bản đồ để chọn vị trí châm lửa.</p>
+              </div>
+
+              <div id="canvas-panel-b" class="canvas-panel" hidden>
+                <div class="canvas-panel__head">
+                  <h2 id="canvas-title-b" class="canvas-panel__title">Tình huống B</h2>
+                </div>
+                <div class="canvas-wrap">
+                  <canvas id="sim-canvas-b" class="sim-canvas" width="640" height="400" aria-label="Bản đồ mô phỏng cháy rừng B, dùng chung bản đồ và seed với A"></canvas>
+                </div>
+                <p class="canvas-hint">Chạy đồng bộ cùng seed bản đồ và cùng điểm châm lửa với tình huống A.</p>
+              </div>
+            </div>
+
+            <!-- Chú giải màu -->
+            <div class="legend-bar" aria-label="Chú giải màu sắc trên bản đồ">
+              <span class="legend-item"><span class="legend-swatch" style="background:#DDD8C8;"></span>Đất trống</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#95AA6A;"></span>Cỏ khô</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#B69A61;"></span>Lá rụng</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#8A6F49;"></span>Cành khô</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#2B5B3F;"></span>Cây có tán</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#E3A33B;"></span>Cháy mặt đất</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#C8572B;"></span>Cháy tán</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#9A9A92;"></span>Tro đã cháy</span>
+            </div>
+
+            <!-- Thống kê thời gian thực -->
+            <div class="stats-grid" aria-label="Thông số theo dõi thời gian thực">
+              <div class="stat-tile">
+                <div class="stat-tile__label">Bước thời gian</div>
+                <div id="stat-step" class="stat-tile__val">0</div>
+              </div>
+              <div class="stat-tile">
+                <div class="stat-tile__label">% diện tích cháy</div>
+                <div id="stat-burned" class="stat-tile__val">0%</div>
+              </div>
+              <div class="stat-tile">
+                <div class="stat-tile__label">Đang cháy mặt đất</div>
+                <div id="stat-surface" class="stat-tile__val">0</div>
+              </div>
+              <div class="stat-tile">
+                <div class="stat-tile__label">Cháy tán cây</div>
+                <div id="stat-crown" class="stat-tile__val">0</div>
+              </div>
+              <div class="stat-tile">
+                <div class="stat-tile__label">Tốc độ lan ước tính</div>
+                <div id="stat-speed" class="stat-tile__val">0 ô/bước</div>
+              </div>
+            </div>
+
+            <!-- Biểu đồ đường -->
+            <div class="chart-panel">
+              <h3 class="card__title" style="font-size:0.96rem; margin-bottom:8px;">Biểu đồ % diện tích cháy theo thời gian</h3>
+              <canvas id="sim-chart-canvas" class="chart-canvas" width="600" height="170" aria-label="Biểu đồ đường thể hiện phần trăm diện tích bị cháy theo từng bước"></canvas>
+            </div>
+
+            <!-- Kết luận tự động & Bạn thấy gì? -->
+            <div id="sim-conclusion" class="conclusion-box" aria-live="polite">
+              <h3 class="card__title" style="font-size:0.98rem; margin-bottom:6px;">Kết luận tự động từ mô phỏng</h3>
+              <p id="sim-conclusion-text" style="margin:0;">Bấm “Châm lửa” hoặc chạm trực tiếp lên bản đồ rừng rồi chọn “Bắt đầu” để quan sát diễn biến.</p>
+            </div>
+
+            <div id="sim-takeaway" class="note-box" hidden></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2>Tìm hiểu cháy rừng và cách phòng tránh</h2>
+          <p>Sản phẩm học tập môn Công nghệ 12 (STEM) · Trường Phổ thông Năng khiếu (ĐHQG-HCM) – Lớp 12 Tin LN · Năm học 2026–2027.</p>
+        </div>
+        <div>
+          <h3>Nhóm thực hiện</h3>
+          <ul>
+            <li>Phan Tiến Anh — Thiết kế &amp; xây dựng website</li>
+            <li>Nguyễn Văn Minh Nhật — Chuẩn bị nội dung</li>
+            <li>Ninh Đăng Khôi — Chuẩn bị nội dung</li>
+            <li>Tạ Minh Trí — Thuyết trình &amp; giới thiệu website</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Điều hướng nhanh</h3>
+          <ul>
+            <li><a href="index.html">Trang chủ</a></li>
+            <li><a href="cay-va-vat-lieu.html">Cây và vật liệu cháy</a></li>
+            <li><a href="thu-tinh-huong.html">Thử tình huống</a></li>
+            <li><a href="ve-du-an.html">Về dự án</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Trường Phổ thông Năng khiếu – Lớp 12 Tin LN · Năm học 2026–2027</span>
+        <span>Nội dung mang tính giáo dục, thông số mô phỏng là giả định.</span>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" id="back-to-top" class="back-to-top" aria-label="Lên đầu trang" title="Lên đầu trang">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"/>
+    </svg>
+  </button>
+</body>
+</html>

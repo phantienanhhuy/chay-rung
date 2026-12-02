@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cây và vật liệu cháy — Tìm hiểu cháy rừng và cách phòng tránh</title>
+  <meta name="description" content="So sánh vật liệu cháy dưới tán của thông, bạch đàn, keo theo 3 tiêu chí cùng vai trò của cỏ khô, lá khô, cành khô và minh họa Rời rạc vs. Liền mạch.">
+  <meta property="og:title" content="Cây và vật liệu cháy — STEM Công nghệ 12">
+  <meta property="og:description" content="Khám phá đặc điểm lá, vật liệu rụng dưới tán thông, bạch đàn, keo và phân nhóm thời gian trễ độ ẩm NWCG.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script defer src="assets/data/content.js"></script>
+  <script defer src="assets/js/main.js"></script>
+  <script defer src="assets/js/glossary.js"></script>
+  <script defer src="assets/js/simulation.js"></script>
+  <script defer src="assets/js/comparison.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Chuyển thẳng tới nội dung chính</a>
+
+  <div class="reading-progress" aria-hidden="true">
+    <div id="reading-progress-bar" class="reading-progress__bar"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="3" y="3" width="58" height="58" rx="4" fill="#F8F6EF" stroke="#1F4632" stroke-width="2.5"/>
+          <polygon points="27,13 15,29 22,29 13,42 23,42 23,51 31,51 31,42 41,42 32,29 39,29" fill="none" stroke="#1F4632" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M46 30 C49 34, 52 38, 51 44 C50.5 47, 48 49, 45.5 49 C43 49, 40.5 47, 40.5 44 C40.5 40.5, 43 37.5, 43.5 35 C44.5 37, 46 37.5, 46 35 Z" fill="#C8572B" stroke="#1F4632" stroke-width="1.4"/>
+        </svg>
+        <span class="brand__text">
+          <span>Tìm hiểu cháy rừng</span>
+          <span class="brand__sub">STEM Công nghệ 12 · 12 Tin LN</span>
+        </span>
+      </a>
+
+      <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+        <span>Danh mục</span>
+      </button>
+
+      <nav id="site-nav" class="site-nav" aria-label="Điều hướng chính">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Trang chủ</a></li>
+          <li><a class="nav-link is-active" href="cay-va-vat-lieu.html" aria-current="page">Cây và vật liệu cháy</a></li>
+          <li><a class="nav-link" href="thu-tinh-huong.html">Thử tình huống</a></li>
+          <li><a class="nav-link" href="ve-du-an.html">Về dự án</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-banner">
+      <div class="container">
+        <span class="section-kicker">Mục tiêu 2 &amp; 3 · Phân tích nhiên liệu rừng</span>
+        <h1>Cây và vật liệu cháy dưới tán</h1>
+        <p>
+          Dự án chọn khảo sát <strong>thông, bạch đàn và keo</strong> vì đây là ba nhóm cây trồng rừng phổ biến tại Việt Nam, có thói quen rụng lá – vỏ khác nhau và xuất hiện nhiều trong mùa khô. Bên dưới tán cây, <strong>cỏ khô, lá khô và cành khô</strong> đóng vai trò khác nhau khi ngọn lửa lan trên mặt đất.
+        </p>
+      </div>
+    </section>
+
+    <!-- 3 thẻ loài cây -->
+    <section class="section reveal" aria-labelledby="sec-species-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Phần 1 · Ba nhóm cây trồng</span>
+          <h2 id="sec-species-title" class="section-title">Đặc điểm lá và vật liệu dưới tán của Thông, Bạch đàn, Keo</h2>
+        </div>
+
+        <div class="grid-3">
+          <!-- Thẻ 1: Thông (dùng ảnh thật la-thong-mat-dat.jpeg + minh họa SVG lá kim) -->
+          <article class="species-card">
+            <div class="species-card__media">
+              <img src="assets/images/la-thong-mat-dat.jpeg" width="1007" height="770" loading="lazy" alt="Mặt đất dưới tán rừng thông phủ dày lớp lá kim khô và cành nhỏ gãy rụng">
+            </div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+              <h3 class="species-card__title">1. Rừng Thông</h3>
+              <svg viewBox="0 0 88 52" width="88" height="52" role="img" aria-label="Minh họa chùm lá kim của cây thông">
+                <rect x="2" y="2" width="84" height="48" rx="2" fill="#F8F6EF" stroke="#C9D1C9"/>
+                <path d="M18 40 L36 12 M18 40 L48 16 M18 40 L64 26 M18 40 L72 38" stroke="#1F4632" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="18" cy="40" r="3" fill="#8A6F49"/>
+              </svg>
+            </div>
+            <ul class="species-card__meta">
+              <li><strong>Đặc điểm lá:</strong> Lá kim dài mảnh mọc theo bó, lâu phân hủy khi rụng.</li>
+              <li><strong>Vật liệu dưới tán:</strong> Lớp lá kim rụng tạo thảm dày, xốp, nhiều khe thoáng khí, xen cành nhỏ và nón thông khô.</li>
+              <li><strong>Liên quan đến cháy:</strong> Lá và thân chứa <button type="button" class="term" data-term="nhua-tinh-dau-de-chay">nhựa thông dễ cháy</button>; cành khô thấp chưa tỉa dễ trở thành <button type="button" class="term" data-term="thang-nhien-lieu">thang nhiên liệu</button> <span class="cite"><a href="ve-du-an.html#ref-1">[1]</a><a href="ve-du-an.html#ref-2">[2]</a></span>.</li>
+              <li><strong>Nhận xét nguy cơ:</strong> Cao ở cả cháy mặt đất lẫn cháy tán nếu rừng dày và nhiều cành khô thấp.</li>
+            </ul>
+          </article>
+
+          <!-- Thẻ 2: Bạch đàn (SVG lá hình liềm + vỏ bong) -->
+          <article class="species-card">
+            <div class="species-card__media">
+              <svg viewBox="0 0 240 150" width="240" height="150" role="img" aria-label="Minh họa nét mảnh lá hình liềm dài và dải vỏ cây bong của bạch đàn">
+                <rect x="4" y="4" width="232" height="142" fill="#FFFDF7" stroke="#C9D1C9"/>
+                <!-- Lá hình liềm -->
+                <path d="M46 116 C64 76, 98 42, 134 26 C116 62, 86 98, 46 116 Z" fill="#E7EFEA" stroke="#1F4632" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M46 116 C78 86, 106 54, 132 28" fill="none" stroke="#3E6B52" stroke-width="1.4"/>
+                <!-- Thân có dải vỏ bong -->
+                <rect x="166" y="24" width="16" height="106" fill="#F1EEE2" stroke="#1F4632" stroke-width="1.8"/>
+                <path d="M166 56 C152 72, 146 92, 152 114" fill="none" stroke="#C8572B" stroke-width="2" stroke-linecap="round"/>
+                <path d="M182 46 C198 66, 202 88, 194 110" fill="none" stroke="#C8572B" stroke-width="2" stroke-linecap="round"/>
+                <text x="120" y="138" text-anchor="middle" fill="#5B6660" font-size="11">Lá hình liềm &amp; vỏ bong dạng dải</text>
+              </svg>
+            </div>
+            <h3 class="species-card__title">2. Rừng Bạch đàn</h3>
+            <ul class="species-card__meta">
+              <li><strong>Đặc điểm lá:</strong> Lá trưởng thành dài thon hình lưỡi liềm, bề mặt có lớp tinh dầu thơm.</li>
+              <li><strong>Vật liệu dưới tán:</strong> Lá rụng, cành khô và đặc biệt là nhiều <strong>dải vỏ bong</strong> tụ quanh gốc hoặc treo lơ lửng trên thân.</li>
+              <li><strong>Liên quan đến cháy:</strong> Tinh dầu dễ bay hơi khi gặp nhiệt cao và vỏ bong khô dễ dẫn lửa leo dọc thân cây lên ngọn <span class="cite"><a href="ve-du-an.html#ref-1">[1]</a></span>.</li>
+              <li><strong>Nhận xét nguy cơ:</strong> Cao vào mùa hanh khô; vỏ cây bong dễ phát tán tàn lửa khi có gió mạnh.</li>
+            </ul>
+          </article>
+
+          <!-- Thẻ 3: Keo (SVG lá giả phyllode) -->
+          <article class="species-card">
+            <div class="species-card__media">
+              <svg viewBox="0 0 240 150" width="240" height="150" role="img" aria-label="Minh họa nét mảnh cành lá giả dạng phyllode bản dẹt của cây keo">
+                <rect x="4" y="4" width="232" height="142" fill="#FFFDF7" stroke="#C9D1C9"/>
+                <!-- Cành chính -->
+                <path d="M40 120 Q110 88 196 34" fill="none" stroke="#1F4632" stroke-width="2.2" stroke-linecap="round"/>
+                <!-- Các lá giả phyllode với gân song song -->
+                <path d="M80 100 C74 70, 92 48, 118 46 C112 76, 98 92, 80 100 Z" fill="#E7EFEA" stroke="#1F4632" stroke-width="1.8"/>
+                <path d="M84 94 Q98 68 113 50" fill="none" stroke="#3E6B52" stroke-width="1.2"/>
+                <path d="M126 74 C128 46, 152 34, 174 36 C164 62, 146 74, 126 74 Z" fill="#E7EFEA" stroke="#1F4632" stroke-width="1.8"/>
+                <path d="M132 70 Q148 50 170 39" fill="none" stroke="#3E6B52" stroke-width="1.2"/>
+                <path d="M112 88 C134 92, 156 106, 168 124 C142 122, 122 108, 112 88 Z" fill="#E7EFEA" stroke="#1F4632" stroke-width="1.8"/>
+                <text x="120" y="138" text-anchor="middle" fill="#5B6660" font-size="11">Lá giả (phyllode) có gân cong</text>
+              </svg>
+            </div>
+            <h3 class="species-card__title">3. Rừng Keo</h3>
+            <ul class="species-card__meta">
+              <li><strong>Đặc điểm lá:</strong> Keo lá tràm, keo lai có lá giả (phyllode) bản dẹt, dày vừa phải và ít nhựa hơn thông.</li>
+              <li><strong>Vật liệu dưới tán:</strong> Lá rụng xen cành tỉa thưa; ở lô rừng tán thưa thường mọc thêm <button type="button" class="term" data-term="thuc-bi">thực bì</button> cỏ tranh và cây bụi.</li>
+              <li><strong>Liên quan đến cháy:</strong> Tốc độ bắt lửa phụ thuộc mạnh vào mức khô của lớp cỏ dại và thực bì dưới tán.</li>
+              <li><strong>Nhận xét nguy cơ:</strong> Trung bình đến cao vào cuối mùa khô, nhất là ở các lô keo chưa phát quang cỏ dại.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bảng so sánh theo 3 tiêu chí -->
+    <section class="section reveal" aria-labelledby="sec-table-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Phần 2 · So sánh có hệ thống</span>
+          <h2 id="sec-table-title" class="section-title">Bảng so sánh 3 loài cây theo 3 tiêu chí khảo sát</h2>
+          <p class="section-lead">Nhóm lựa chọn ba tiêu chí thực tế dưới đây để đánh giá đúng khả năng bắt cháy và cháy lan của từng loại rừng trồng.</p>
+        </div>
+
+        <h3 class="card__title">Ý nghĩa 3 tiêu chí so sánh</h3>
+        <div class="table-scroll" style="margin-bottom:24px;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Tiêu chí</th>
+                <th scope="col">Vì sao chọn tiêu chí này?</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Loại vật liệu dưới tán</th>
+                <td>Giúp nhận biết ở mặt đất có gì có thể tham gia cháy, chẳng hạn lá rụng, vỏ bong, cành rụng hoặc cỏ bụi.</td>
+              </tr>
+              <tr>
+                <th scope="row">Độ khô của vật liệu</th>
+                <td>Giúp giải thích vì sao cùng một loại lá hoặc cành có thể bắt cháy rất khác nhau giữa lúc khô và lúc ẩm.</td>
+              </tr>
+              <tr>
+                <th scope="row">Mức độ liên tục của lớp phủ</th>
+                <td>Giúp giải thích sự khác biệt giữa các cụm vật liệu nằm rời nhau và một lớp phủ liền mạch khi lửa lan trên mặt đất.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px;">
+          <h3 class="card__title" style="margin:0;">Đối chiếu 3 loài × 3 tiêu chí</h3>
+          <div id="criteria-filter-bar" class="filter-pills" role="group" aria-label="Lọc làm nổi bật tiêu chí">
+            <button type="button" class="btn btn--sm is-active" data-filter-criterion="all" aria-pressed="true">Hiện tất cả</button>
+            <button type="button" class="btn btn--sm" data-filter-criterion="loai-vat-lieu" aria-pressed="false">Loại vật liệu</button>
+            <button type="button" class="btn btn--sm" data-filter-criterion="do-kho" aria-pressed="false">Độ khô</button>
+            <button type="button" class="btn btn--sm" data-filter-criterion="lien-tuc" aria-pressed="false">Độ liên tục</button>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table id="species-comparison-table" class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Tiêu chí</th>
+                <th scope="col">Thông</th>
+                <th scope="col">Bạch đàn</th>
+                <th scope="col">Keo</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-criterion="loai-vat-lieu">
+                <th scope="row">Loại vật liệu dưới tán</th>
+                <td>Lớp lá kim rụng dày, xốp và lâu phân hủy; nhiều cành nhỏ, nón thông khô và <button type="button" class="term" data-term="nhua-tinh-dau-de-chay">nhựa thông</button>.</td>
+                <td>Lá khô hẹp dài, nhiều dải <strong>vỏ cây bong</strong> treo dọc thân hoặc rơi quanh gốc, kèm cành khô và tinh dầu.</td>
+                <td>Lá giả (phyllode) bản dẹt rụng tạo lớp <button type="button" class="term" data-term="tham-muc">thảm mục</button> vừa phải; lô tán thưa mọc nhiều cỏ bụi.</td>
+              </tr>
+              <tr data-criterion="do-kho">
+                <th scope="row">Độ khô của vật liệu</th>
+                <td>Lá kim mảnh thuộc nhóm 1 giờ nên mất ẩm nhanh dưới nắng gió; nhựa làm vật liệu giữ độ bắt cháy cao.</td>
+                <td>Vỏ bong tách thân và lá mỏng khô rất nhanh; tinh dầu hóa hơi mạnh khi gặp nắng nóng kéo dài.</td>
+                <td>Lá rụng giữ ẩm nhỉnh hơn lá kim ở tầng sát đất nhưng cỏ tranh và cành nhỏ vẫn khô kiệt nhanh vào mùa hạn.</td>
+              </tr>
+              <tr data-criterion="lien-tuc">
+                <th scope="row">Mức độ liên tục của lớp phủ</th>
+                <td>Thảm lá kim thường phủ liên tục toàn nền rừng; nếu không tỉa cành thấp, cành khô tạo <button type="button" class="term" data-term="thang-nhien-lieu">thang nhiên liệu</button> lên tán.</td>
+                <td>Độ liên tục mặt đất từ trung bình đến cao; các dải vỏ bong treo trên thân đóng vai trò cầu dẫn lửa thẳng đứng.</td>
+                <td>Rừng trồng mật độ dày có thảm lá liên tục; rừng được phát quang thực bì và làm <button type="button" class="term" data-term="duong-bang-can-lua">đường băng cản lửa</button> sẽ gián đoạn hẳn.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 nhóm vật liệu khô + Thời gian trễ độ ẩm NWCG -->
+    <section class="section section--highlight reveal" aria-labelledby="sec-materials-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Phần 3 · Vai trò trong cháy mặt đất</span>
+          <h2 id="sec-materials-title" class="section-title">Cỏ khô, Lá khô và Cành khô — Vì sao vật liệu nhỏ cháy nhanh hơn?</h2>
+          <p class="section-lead">
+            Trong khoa học cháy rừng của NWCG, vật liệu chết được phân loại theo
+            <strong><button type="button" class="term" data-term="thoi-gian-tre-do-am">thời gian trễ độ ẩm (fuel timelag)</button></strong> dựa trên đường kính của chúng <span class="cite"><a href="ve-du-an.html#ref-2">[2]</a></span>. Vật liệu càng mảnh và có tỉ lệ diện tích bề mặt/thể tích càng lớn thì càng nhanh mất ẩm và càng dễ bén lửa.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+              <svg width="42" height="42" viewBox="0 0 48 48" aria-hidden="true">
+                <path d="M10 40 C12 24, 16 14, 12 8 M24 40 C24 22, 27 12, 32 6 M36 40 C34 26, 38 18, 42 14" fill="none" stroke="#C8572B" stroke-width="2.2" stroke-linecap="round"/>
+                <line x1="6" y1="40" x2="42" y2="40" stroke="#2B3F33" stroke-width="2"/>
+              </svg>
+              <h3 class="card__title" style="margin:0;">1. Cỏ khô</h3>
+            </div>
+            <ul>
+              <li><strong>Nhóm kích thước (NWCG):</strong> nhiên liệu <strong>1 giờ</strong> (đường kính &lt; 0,6 cm) <span class="cite"><a href="ve-du-an.html#ref-2">[2]</a></span>.</li>
+              <li><strong>Tốc độ khô &amp; bắt cháy:</strong> khô gần như tức thì chỉ sau vài giờ nắng gắt; là mồi bắt lửa nhanh nhất và tạo tốc độ lan mặt đất rất cao khi có gió.</li>
+              <li><strong>Thời gian cháy:</strong> cháy bùng nhanh và tắt nhanh, nhưng đủ sức mồi lửa sang lớp lá và cành bên cạnh.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+              <svg width="42" height="42" viewBox="0 0 48 48" aria-hidden="true">
+                <path d="M10 34 C16 16, 30 10, 38 14 C34 28, 22 36, 10 34 Z" fill="#FCF3DC" stroke="#1F4632" stroke-width="2"/>
+                <path d="M10 34 Q24 23 36 15" fill="none" stroke="#1F4632" stroke-width="1.5"/>
+              </svg>
+              <h3 class="card__title" style="margin:0;">2. Lá khô (Thảm mục)</h3>
+            </div>
+            <ul>
+              <li><strong>Nhóm kích thước (NWCG):</strong> chủ yếu nhóm <strong>1 giờ</strong> (&lt; 0,6 cm); lớp trên cùng phản ứng nhanh, còn lớp nén sâu bên dưới khô chậm hơn (10 giờ) <span class="cite"><a href="ve-du-an.html#ref-2">[2]</a></span>.</li>
+              <li><strong>Vai trò lan lửa:</strong> tạo nên “tấm thảm” liên tục dẫn lửa đi khắp nền rừng, đặc biệt với lá kim thông thông thoáng hoặc lá bạch đàn giàu tinh dầu.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+              <svg width="42" height="42" viewBox="0 0 48 48" aria-hidden="true">
+                <path d="M8 34 L38 14 M22 25 L26 11 M28 21 L40 24" fill="none" stroke="#8A6F49" stroke-width="3.2" stroke-linecap="round"/>
+              </svg>
+              <h3 class="card__title" style="margin:0;">3. Cành khô</h3>
+            </div>
+            <ul>
+              <li><strong>Nhóm kích thước (NWCG):</strong> cành nhỏ <strong>10 giờ</strong> (0,6–2,5 cm), cành vừa <strong>100 giờ</strong> (2,5–7,6 cm), thân gỗ đổ <strong>1000 giờ</strong> (7,6–20 cm) <span class="cite"><a href="ve-du-an.html#ref-2">[2]</a></span>.</li>
+              <li><strong>Vai trò trong đám cháy:</strong> khó bắt lửa hơn cỏ/lá, nhưng một khi đã cháy sẽ tỏa nhiệt mạnh, cháy lâu và giữ than hồng âm ỉ làm đám cháy khó dập tắt hoàn toàn.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="split-grid" style="margin-top:26px;">
+          <div class="split-grid__media frame-box lop-la-figure">
+            <img src="assets/images/lop-la-kho.jpeg" width="300" height="400" loading="lazy" alt="Lớp thảm mục lá thông khô dày màu nâu phủ kín mặt đất rừng xen cây bụi thấp">
+          </div>
+          <div class="split-grid__body">
+            <h3>Thảm mục &amp; sự khác biệt giữa hai loại “độ ẩm”</h3>
+            <p>
+              Trên mặt đất rừng (như lớp <button type="button" class="term" data-term="tham-muc">thảm mục</button> bên cạnh), hai khái niệm thường bị nhầm lẫn là
+              <strong><button type="button" class="term" data-term="do-am-khong-khi">độ ẩm không khí</button></strong> và
+              <strong><button type="button" class="term" data-term="do-am-vat-lieu">độ ẩm vật liệu</button></strong>:
+            </p>
+            <ul>
+              <li><strong>Độ ẩm không khí (%):</strong> lượng hơi nước trong bầu không khí xung quanh. Nó thay đổi liên tục từ sáng đến chiều.</li>
+              <li><strong>Độ ẩm vật liệu (%):</strong> lượng nước nằm bên trong bản thân cọng cỏ, chiếc lá hay cành gỗ. Cỏ khô (1 giờ) bắt kịp độ ẩm không khí rất nhanh, còn cành to (100–1000 giờ) phải mất nhiều ngày nắng hạn mới khô hẳn <span class="cite"><a href="ve-du-an.html#ref-2">[2]</a></span>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Minh họa tương tác Rời rạc vs Liền mạch -->
+    <section class="section reveal" aria-labelledby="sec-minidemo-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Phần 4 · Thử nghiệm nhanh tại chỗ</span>
+          <h2 id="sec-minidemo-title" class="section-title">Minh họa tương tác: Lớp phủ Rời rạc vs. Liền mạch</h2>
+          <p class="section-lead">Cùng điều kiện thời tiết (33°C, độ ẩm không khí 40%, gió vừa hướng Đông), hãy châm lửa đồng thời trên hai ô rừng nhỏ để quan sát tác dụng của việc ngắt tính liên tục nhiên liệu.</p>
+        </div>
+
+        <div id="mini-continuity-demo">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px;">
+            <div style="display:flex; gap:10px;">
+              <button type="button" id="mini-btn-ignite" class="btn btn--ember">Châm lửa đồng thời</button>
+              <button type="button" id="mini-btn-reset" class="btn">Đặt lại</button>
+            </div>
+            <p id="mini-demo-result" aria-live="polite" style="margin:0; font-weight:600; color:var(--forest);">
+              Bấm “Châm lửa đồng thời” để quan sát sự khác biệt giữa hai lớp phủ.
+            </p>
+          </div>
+
+          <div class="mini-sim-grid">
+            <div class="mini-sim-panel">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <strong>A · Lớp vật liệu rời rạc</strong>
+                <span id="mini-pct-sparse" class="lock-badge">0% đã cháy</span>
+              </div>
+              <canvas id="mini-canvas-sparse" width="420" height="256" aria-label="Mô phỏng thu nhỏ lớp vật liệu rời rạc"></canvas>
+            </div>
+
+            <div class="mini-sim-panel">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <strong>B · Lớp vật liệu liền mạch</strong>
+                <span id="mini-pct-continuous" class="lock-badge">0% đã cháy</span>
+              </div>
+              <canvas id="mini-canvas-continuous" width="420" height="256" aria-label="Mô phỏng thu nhỏ lớp vật liệu liền mạch"></canvas>
+            </div>
+          </div>
+
+          <p class="risk-disclaimer" style="margin-top:10px;">
+            Minh họa sử dụng chung bộ engine mô phỏng giả định (tái sử dụng từ <a href="thu-tinh-huong.html">trang Thử tình huống</a>).
+          </p>
+        </div>
+
+        <div class="next-links" style="margin-top:28px;">
+          <a class="next-card" href="index.html">
+            <div>
+              <h3 class="next-card__title">Quay lại Trang chủ</h3>
+              <p>Xem lại sơ đồ Tam giác cháy, Thang nhiên liệu 3 tầng rừng và Checklist phòng cháy.</p>
+            </div>
+            <span class="next-card__cta">Về Trang chủ &rarr;</span>
+          </a>
+
+          <a class="next-card" href="thu-tinh-huong.html?mode=ab&amp;preset=continuity">
+            <div>
+              <h3 class="next-card__title">Mở thí nghiệm đầy đủ (A/B)</h3>
+              <p>Chạy kịch bản Lớp phủ rời rạc vs. Liền mạch trên lưới lớn 80×50 kèm biểu đồ thời gian thực.</p>
+            </div>
+            <span class="next-card__cta">Thử tình huống ngay &rarr;</span>
+          </a>
+
+          <a class="next-card" href="ve-du-an.html#bang-thuat-ngu">
+            <div>
+              <h3 class="next-card__title">Tra cứu Bảng thuật ngữ</h3>
+              <p>Tra nhanh 16 thuật ngữ về vật liệu cháy, thảm mục, thực bì và cấp dự báo cháy rừng.</p>
+            </div>
+            <span class="next-card__cta">Xem bảng thuật ngữ &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2>Tìm hiểu cháy rừng và cách phòng tránh</h2>
+          <p>Sản phẩm học tập môn Công nghệ 12 (STEM) · Trường Phổ thông Năng khiếu (ĐHQG-HCM) – Lớp 12 Tin LN · Năm học 2026–2027.</p>
+        </div>
+        <div>
+          <h3>Nhóm thực hiện</h3>
+          <ul>
+            <li>Phan Tiến Anh — Thiết kế &amp; xây dựng website</li>
+            <li>Nguyễn Văn Minh Nhật — Chuẩn bị nội dung</li>
+            <li>Ninh Đăng Khôi — Chuẩn bị nội dung</li>
+            <li>Tạ Minh Trí — Thuyết trình &amp; giới thiệu website</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Điều hướng nhanh</h3>
+          <ul>
+            <li><a href="index.html">Trang chủ</a></li>
+            <li><a href="cay-va-vat-lieu.html">Cây và vật liệu cháy</a></li>
+            <li><a href="thu-tinh-huong.html">Thử tình huống</a></li>
+            <li><a href="ve-du-an.html">Về dự án</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Trường Phổ thông Năng khiếu – Lớp 12 Tin LN · Năm học 2026–2027</span>
+        <span>Nội dung mang tính giáo dục, thông số mô phỏng là giả định.</span>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" id="back-to-top" class="back-to-top" aria-label="Lên đầu trang" title="Lên đầu trang">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"/>
+    </svg>
+  </button>
+</body>
+</html>

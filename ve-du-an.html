@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Về dự án — Tìm hiểu cháy rừng và cách phòng tránh</title>
+  <meta name="description" content="Thông tin nhóm thực hiện lớp 12 Tin LN Trường Phổ thông Năng khiếu, quy trình triển khai, bảng thuật ngữ A-Z, 7 tài liệu tham khảo chính thức và giới hạn mô phỏng.">
+  <meta property="og:title" content="Về dự án STEM Công nghệ 12 — Tìm hiểu cháy rừng và cách phòng tránh">
+  <meta property="og:description" content="Hồ sơ dự án, phân công thành viên, bảng thuật ngữ tìm kiếm nhanh và danh mục tài liệu tham khảo.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script defer src="assets/data/content.js"></script>
+  <script defer src="assets/js/main.js"></script>
+  <script defer src="assets/js/glossary.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Chuyển thẳng tới nội dung chính</a>
+
+  <div class="reading-progress" aria-hidden="true">
+    <div id="reading-progress-bar" class="reading-progress__bar"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="3" y="3" width="58" height="58" rx="4" fill="#F8F6EF" stroke="#1F4632" stroke-width="2.5"/>
+          <polygon points="27,13 15,29 22,29 13,42 23,42 23,51 31,51 31,42 41,42 32,29 39,29" fill="none" stroke="#1F4632" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M46 30 C49 34, 52 38, 51 44 C50.5 47, 48 49, 45.5 49 C43 49, 40.5 47, 40.5 44 C40.5 40.5, 43 37.5, 43.5 35 C44.5 37, 46 37.5, 46 35 Z" fill="#C8572B" stroke="#1F4632" stroke-width="1.4"/>
+        </svg>
+        <span class="brand__text">
+          <span>Tìm hiểu cháy rừng</span>
+          <span class="brand__sub">STEM Công nghệ 12 · 12 Tin LN</span>
+        </span>
+      </a>
+
+      <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+        <span>Danh mục</span>
+      </button>
+
+      <nav id="site-nav" class="site-nav" aria-label="Điều hướng chính">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Trang chủ</a></li>
+          <li><a class="nav-link" href="cay-va-vat-lieu.html">Cây và vật liệu cháy</a></li>
+          <li><a class="nav-link" href="thu-tinh-huong.html">Thử tình huống</a></li>
+          <li><a class="nav-link is-active" href="ve-du-an.html" aria-current="page">Về dự án</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-banner">
+      <div class="container">
+        <span class="section-kicker">Dự án STEM Công nghệ 12 · Năm học 2026–2027</span>
+        <h1>Về dự án &amp; Tài liệu tham khảo</h1>
+        <p>
+          Website được thực hiện nhằm trả lời câu hỏi trung tâm:
+          <em>“Vì sao có đám cháy chỉ ở lớp lá dưới đất, nhưng có đám lan lên cả tán cây?”</em>
+          qua tổng hợp tài liệu khoa học và mô phỏng trực quan phục vụ học sinh THPT.
+        </p>
+      </div>
+    </section>
+
+    <!-- 1. 4 Mục tiêu & Phương pháp khảo sát -->
+    <section class="section reveal" aria-labelledby="sec-goals-title">
+      <div class="container">
+        <div class="grid-2">
+          <article class="card">
+            <span class="section-kicker">Mục tiêu nghiên cứu</span>
+            <h2 id="sec-goals-title" class="card__title">4 mục tiêu của dự án</h2>
+            <ol style="padding-left:20px; margin:0;">
+              <li>Giải thích cơ chế cháy rừng bắt đầu (<button type="button" class="term" data-term="tam-giac-chay">tam giác cháy</button>), lan rộng (<button type="button" class="term" data-term="tam-giac-hanh-vi-chay">tam giác hành vi cháy</button>) và các biện pháp phòng ngừa.</li>
+              <li>Tìm hiểu đặc điểm lá và <button type="button" class="term" data-term="vat-lieu-chay">vật liệu cháy</button> dưới tán của ba loài phổ biến: thông, bạch đàn và keo.</li>
+              <li>Làm rõ vai trò của cỏ khô, lá khô và cành khô trong quá trình cháy mặt đất.</li>
+              <li>Xây dựng website hoàn chỉnh để người xem đọc bài, đối chiếu bảng so sánh và thử thay đổi điều kiện trong mô phỏng A/B.</li>
+            </ol>
+          </article>
+
+          <article class="card">
+            <span class="section-kicker">Phương pháp khảo sát</span>
+            <h2 class="card__title">Đối tượng &amp; 3 tiêu chí đối chiếu</h2>
+            <p><strong>Đối tượng:</strong> 3 nhóm cây trồng (thông, bạch đàn, keo) và 3 nhóm vật liệu khô dưới tán (cỏ khô, lá khô, cành khô).</p>
+            <p><strong>3 tiêu chí so sánh thống nhất:</strong></p>
+            <ul style="padding-left:20px; margin:0;">
+              <li><strong>Loại vật liệu dưới tán:</strong> nhận biết các thành phần dễ tham gia cháy trên mặt đất.</li>
+              <li><strong>Độ khô của vật liệu:</strong> phân biệt sự bắt lửa khác nhau giữa trạng thái khô và ẩm.</li>
+              <li><strong>Mức độ liên tục của lớp phủ:</strong> đánh giá khả năng lửa truyền nhiệt qua cụm rời rạc hay lớp phủ liền mạch.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Tiến trình triển khai 4 bước -->
+    <section class="section reveal" aria-labelledby="sec-timeline-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Tiến trình thực hiện</span>
+          <h2 id="sec-timeline-title" class="section-title">Quy trình triển khai 4 bước của nhóm</h2>
+        </div>
+
+        <ol class="timeline">
+          <li class="timeline-step">
+            <span class="timeline-step__num">Bước 01</span>
+            <h3 class="card__title">Tìm tài liệu</h3>
+            <p>Tra cứu tài liệu chính thức từ NPS, NWCG, FAO, USDA Forest Service, Cục Kiểm lâm Việt Nam và văn bản pháp luật về PCCCR.</p>
+          </li>
+          <li class="timeline-step">
+            <span class="timeline-step__num">Bước 02</span>
+            <h3 class="card__title">Tóm tắt &amp; so sánh</h3>
+            <p>Hệ thống hóa kiến thức phù hợp trình độ học sinh THPT, lập bảng so sánh 3 loài × 3 tiêu chí và gắn trích dẫn đầy đủ.</p>
+          </li>
+          <li class="timeline-step">
+            <span class="timeline-step__num">Bước 03</span>
+            <h3 class="card__title">Dựng web &amp; thử tình huống</h3>
+            <p>Xây dựng giao diện khoa học tối giản và động cơ mô phỏng automat tế bào với nguyên tắc mỗi thí dụ chỉ thay đổi một yếu tố.</p>
+          </li>
+          <li class="timeline-step">
+            <span class="timeline-step__num">Bước 04</span>
+            <h3 class="card__title">Kiểm tra website</h3>
+            <p>Kiểm thử đầy đủ 4 trang trên máy tính, máy tính bảng và điện thoại (≥ 360px), kiểm tra trợ năng và triển khai GitHub Pages.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 3. Thành viên & phân công -->
+    <section class="section section--highlight reveal" aria-labelledby="sec-team-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Nhân sự dự án</span>
+          <h2 id="sec-team-title" class="section-title">Thành viên nhóm &amp; phân công nhiệm vụ</h2>
+          <p class="section-lead">Trường Phổ thông Năng khiếu (ĐHQG-HCM) · Lớp 12 Tin LN · Năm học 2026–2027.</p>
+        </div>
+
+        <div class="grid-2">
+          <article class="member-card">
+            <div class="member-avatar" aria-hidden="true">PA</div>
+            <div>
+              <h3 class="card__title" style="margin-bottom:4px;">Phan Tiến Anh</h3>
+              <p style="margin:0; color:var(--muted);">Thiết kế và xây dựng website</p>
+            </div>
+          </article>
+
+          <article class="member-card">
+            <div class="member-avatar" aria-hidden="true">MN</div>
+            <div>
+              <h3 class="card__title" style="margin-bottom:4px;">Nguyễn Văn Minh Nhật</h3>
+              <p style="margin:0; color:var(--muted);">Chuẩn bị nội dung</p>
+            </div>
+          </article>
+
+          <article class="member-card">
+            <div class="member-avatar" aria-hidden="true">ĐK</div>
+            <div>
+              <h3 class="card__title" style="margin-bottom:4px;">Ninh Đăng Khôi</h3>
+              <p style="margin:0; color:var(--muted);">Chuẩn bị nội dung</p>
+            </div>
+          </article>
+
+          <article class="member-card">
+            <div class="member-avatar" aria-hidden="true">MT</div>
+            <div>
+              <h3 class="card__title" style="margin-bottom:4px;">Tạ Minh Trí</h3>
+              <p style="margin:0; color:var(--muted);">Thuyết trình và giới thiệu website</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Bảng thuật ngữ A–Z có tìm kiếm -->
+    <section id="bang-thuat-ngu" class="section reveal" aria-labelledby="glossary-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Tra cứu nhanh</span>
+          <h2 id="glossary-heading" class="section-title">Bảng thuật ngữ chuyên môn (A–Z)</h2>
+          <p class="section-lead">Tất cả 16 thuật ngữ xuất hiện trong bài viết trên website. Bạn có thể gõ tiếng Việt có dấu hoặc không dấu để lọc nhanh.</p>
+        </div>
+
+        <div class="glossary-controls">
+          <label for="glossary-search" class="sr-only">Tìm kiếm thuật ngữ</label>
+          <input id="glossary-search" class="search-input" type="search" placeholder="Tìm thuật ngữ (ví dụ: thang nhien lieu, tham muc...)">
+          <span id="glossary-count" style="font-size:0.9rem; font-weight:600; color:var(--muted);" aria-live="polite"></span>
+        </div>
+
+        <div id="glossary-list" class="glossary-grid"></div>
+      </div>
+    </section>
+
+    <!-- 5. Tài liệu tham khảo (đúng 7 nguồn thật) -->
+    <section id="tai-lieu-tham-khao" class="section reveal" aria-labelledby="refs-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Nguồn trích dẫn chuẩn</span>
+          <h2 id="refs-heading" class="section-title">Tài liệu tham khảo</h2>
+          <p class="section-lead">Định dạng thống nhất: Tác giả/Tổ chức – Tiêu đề – Năm – Đường dẫn chính thức – Ngày truy cập.</p>
+        </div>
+
+        <div class="card">
+          <ol class="ref-list">
+            <li id="ref-1">
+              <strong>National Park Service (NPS)</strong> – <em>Wildland Fire Behavior</em> – Cập nhật 2024 –
+              <a href="https://home.nps.gov/articles/wildland-fire-behavior.htm" target="_blank" rel="noopener noreferrer">https://home.nps.gov/articles/wildland-fire-behavior.htm</a> –
+              Truy cập ngày 03/12/2026.
+              <br><span style="font-size:0.86rem; color:var(--muted);">Nội dung sử dụng: Tam giác hành vi cháy (nhiên liệu, thời tiết, địa hình), ảnh hưởng gió/độ ẩm/nhựa tinh dầu và cháy nhanh hơn theo hướng dốc lên.</span>
+            </li>
+            <li id="ref-2">
+              <strong>National Wildfire Coordinating Group (NWCG)</strong> – <em>Glossary of Wildland Fire (PMS 205) &amp; Phân loại thời gian trễ độ ẩm nhiên liệu</em> – Cập nhật 2024 –
+              <a href="https://www.nwcg.gov/" target="_blank" rel="noopener noreferrer">https://www.nwcg.gov/</a> –
+              Truy cập ngày 03/12/2026.
+              <br><span style="font-size:0.86rem; color:var(--muted);">Nội dung sử dụng: Khái niệm cháy ngầm, cháy mặt đất, cháy tán, thang nhiên liệu và nhóm kích thước nhiên liệu theo thời gian trễ độ ẩm (1 giờ, 10 giờ, 100 giờ, 1000 giờ).</span>
+            </li>
+            <li id="ref-3">
+              <strong>Quốc hội nước CHXHCN Việt Nam</strong> – <em>Luật Lâm nghiệp số 16/2017/QH14</em> – 2017 –
+              <a href="https://vanban.chinhphu.vn/" target="_blank" rel="noopener noreferrer">https://vanban.chinhphu.vn/</a> –
+              Truy cập ngày 03/12/2026.
+              <br><span style="font-size:0.86rem; color:var(--muted);">Nội dung sử dụng: Căn cứ pháp lý về bảo vệ rừng và phòng cháy, chữa cháy rừng tại Việt Nam.</span>
+            </li>
+            <li id="ref-4">
+              <strong>Chính phủ nước CHXHCN Việt Nam</strong> – <em>Nghị định số 156/2018/NĐ-CP quy định chi tiết thi hành một số điều của Luật Lâm nghiệp (Điều 46)</em> – 2018 –
+              <a href="https://vanban.chinhphu.vn/" target="_blank" rel="noopener noreferrer">https://vanban.chinhphu.vn/</a> –
+              Truy cập ngày 03/12/2026.
+              <br><span style="font-size:0.86rem; color:var(--muted);">Nội dung sử dụng: Quy định 5 cấp dự báo cháy rừng từ Cấp I đến Cấp V và quy chuẩn biển báo cấp dự báo.</span>
+            </li>
+            <li id="ref-5">
+              <strong>Cục Kiểm lâm Việt Nam</strong> – <em>Hệ thống thông tin cảnh báo cháy rừng &amp; ngưỡng chỉ số Nesterov</em> – Cập nhật 2025 –
+              <a href="https://kiemlam.org.vn/" target="_blank" rel="noopener noreferrer">https://kiemlam.org.vn/</a> –
+              Truy cập ngày 03/12/2026.
+              <br><span style="font-size:0.86rem; color:var(--muted);">Nội dung sử dụng: Ngưỡng chỉ số tổng hợp Nesterov theo 5 cấp (I &lt; 1.000; II 1.001–2.500; III 2.501–5.000; IV 5.001–10.000; V &gt; 10.000) và cảnh báo cháy sớm.</span>
+            </li>
+            <li id="ref-6">
+              <strong>Tổ chức Lương thực và Nông nghiệp Liên Hợp Quốc (FAO)</strong> – <em>Fire Management — Integrated Fire Management</em> – Cập nhật 2024 –
+              <a href="https://www.fao.org/forestry/" target="_blank" rel="noopener noreferrer">https://www.fao.org/forestry/</a> –
+              Truy cập ngày 03/12/2026.
+              <br><span style="font-size:0.86rem; color:var(--muted);">Nội dung sử dụng: Nguyên tắc quản lý cháy rừng tổng hợp (phòng ngừa, chuẩn bị, ứng phó và phục hồi).</span>
+            </li>
+            <li id="ref-7">
+              <strong>USDA Forest Service</strong> – <em>Fire Management &amp; Hazardous Fuels Reduction</em> – Cập nhật 2024 –
+              <a href="https://www.fs.usda.gov/" target="_blank" rel="noopener noreferrer">https://www.fs.usda.gov/</a> –
+              Truy cập ngày 03/12/2026.
+              <br><span style="font-size:0.86rem; color:var(--muted);">Nội dung sử dụng: Biện pháp giảm vật liệu cháy dễ bén lửa như phát quang thực bì, tỉa thưa tầng thấp và đốt trước có kiểm soát.</span>
+            </li>
+          </ol>
+        </div>
+
+        <p style="margin-top:12px; font-size:0.9rem; color:var(--muted);">
+          <em>Ghi chú về quy tắc kinh nghiệm:</em> Quy tắc “30-30-30” (&gt;30°C, độ ẩm không khí &lt;30%, gió &gt;30 km/h) và quy tắc kinh nghiệm “tốc độ lan dốc lên tăng khoảng gấp đôi khi độ dốc tăng mỗi 10°” được trình bày như các mốc kinh nghiệm thực tế phổ biến trong ngành chữa cháy rừng, tách biệt rõ với số liệu gán cho từng tổ chức nêu trên.
+        </p>
+      </div>
+    </section>
+
+    <!-- 6. Giới hạn của mô phỏng -->
+    <section class="section reveal" aria-labelledby="limits-heading">
+      <div class="container">
+        <div class="note-box note-box--warn" style="margin-top:0;">
+          <h2 id="limits-heading" class="note-box__title">Giới hạn của mô phỏng</h2>
+          <p>
+            Mô hình lưới 80×50 và chỉ số nguy cơ 0–100 trên trang <a href="thu-tinh-huong.html">Thử tình huống</a> là <strong>mô hình giáo dục đơn giản hóa với các thông số giả định</strong>, dùng để trực quan hóa nguyên lí lan truyền lửa mặt đất và vai trò thang nhiên liệu. Sản phẩm <strong>không</strong> phải mô hình vật lý – khí tượng chuyên ngành và <strong>không dùng để dự báo hay chỉ đạo chữa cháy ngoài thực tế</strong>. Trong thực tế, cần theo dõi bản tin chính thức từ Cục Kiểm lâm và chính quyền địa phương.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2>Tìm hiểu cháy rừng và cách phòng tránh</h2>
+          <p>Sản phẩm học tập môn Công nghệ 12 (STEM) · Trường Phổ thông Năng khiếu (ĐHQG-HCM) – Lớp 12 Tin LN · Năm học 2026–2027.</p>
+        </div>
+        <div>
+          <h3>Nhóm thực hiện</h3>
+          <ul>
+            <li>Phan Tiến Anh — Thiết kế &amp; xây dựng website</li>
+            <li>Nguyễn Văn Minh Nhật — Chuẩn bị nội dung</li>
+            <li>Ninh Đăng Khôi — Chuẩn bị nội dung</li>
+            <li>Tạ Minh Trí — Thuyết trình &amp; giới thiệu website</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Điều hướng nhanh</h3>
+          <ul>
+            <li><a href="index.html">Trang chủ</a></li>
+            <li><a href="cay-va-vat-lieu.html">Cây và vật liệu cháy</a></li>
+            <li><a href="thu-tinh-huong.html">Thử tình huống</a></li>
+            <li><a href="ve-du-an.html">Về dự án</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Trường Phổ thông Năng khiếu – Lớp 12 Tin LN · Năm học 2026–2027</span>
+        <span>Nội dung mang tính giáo dục, thông số mô phỏng là giả định.</span>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" id="back-to-top" class="back-to-top" aria-label="Lên đầu trang" title="Lên đầu trang">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"/>
+    </svg>
+  </button>
+</body>
+</html>

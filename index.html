@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tìm hiểu cháy rừng và cách phòng tránh — Dự án STEM Công nghệ 12</title>
+  <meta name="description" content="Website giáo dục STEM Công nghệ 12 giải thích nguyên nhân cháy rừng, cơ chế cháy mặt đất chuyển thành cháy tán qua thang nhiên liệu và mô phỏng tương tác.">
+  <meta property="og:title" content="Tìm hiểu cháy rừng và cách phòng tránh — STEM Công nghệ 12">
+  <meta property="og:description" content="Vì sao có đám cháy chỉ ở lớp lá dưới đất, nhưng có đám lan lên cả tán cây? Khám phá cơ chế cháy rừng và thử mô phỏng tình huống.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script defer src="assets/data/content.js"></script>
+  <script defer src="assets/js/main.js"></script>
+  <script defer src="assets/js/glossary.js"></script>
+  <script defer src="assets/js/checklist.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Chuyển thẳng tới nội dung chính</a>
+
+  <div class="reading-progress" aria-hidden="true">
+    <div id="reading-progress-bar" class="reading-progress__bar"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="3" y="3" width="58" height="58" rx="4" fill="#F8F6EF" stroke="#1F4632" stroke-width="2.5"/>
+          <polygon points="27,13 15,29 22,29 13,42 23,42 23,51 31,51 31,42 41,42 32,29 39,29" fill="none" stroke="#1F4632" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M46 30 C49 34, 52 38, 51 44 C50.5 47, 48 49, 45.5 49 C43 49, 40.5 47, 40.5 44 C40.5 40.5, 43 37.5, 43.5 35 C44.5 37, 46 37.5, 46 35 Z" fill="#C8572B" stroke="#1F4632" stroke-width="1.4"/>
+        </svg>
+        <span class="brand__text">
+          <span>Tìm hiểu cháy rừng</span>
+          <span class="brand__sub">STEM Công nghệ 12 · 12 Tin LN</span>
+        </span>
+      </a>
+
+      <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+        <span>Danh mục</span>
+      </button>
+
+      <nav id="site-nav" class="site-nav" aria-label="Điều hướng chính">
+        <ul class="nav-list">
+          <li><a class="nav-link is-active" href="index.html" aria-current="page">Trang chủ</a></li>
+          <li><a class="nav-link" href="cay-va-vat-lieu.html">Cây và vật liệu cháy</a></li>
+          <li><a class="nav-link" href="thu-tinh-huong.html">Thử tình huống</a></li>
+          <li><a class="nav-link" href="ve-du-an.html">Về dự án</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero__bg" src="assets/images/rung-thong-da-lat.jpeg" width="1250" height="1875" alt="Lối đi xuyên qua rừng thông xanh cao với lớp lá kim khô phủ dọc hai bên bìa rừng">
+      <div class="hero__overlay" aria-hidden="true"></div>
+
+      <div class="container hero__content">
+        <div class="hero__badge">Dự án STEM Công nghệ 12 · Trường PTNK (ĐHQG-HCM)</div>
+        <h1 id="hero-title" class="hero__title">Tìm hiểu cháy rừng và cách phòng tránh</h1>
+
+        <div class="hero__question">
+          <span class="hero__question-label">Câu hỏi trung tâm của dự án</span>
+          <blockquote>“Vì sao có đám cháy chỉ ở lớp lá dưới đất, nhưng có đám lan lên cả tán cây?”</blockquote>
+        </div>
+
+        <div class="hero__actions">
+          <a class="btn btn--ember" href="thu-tinh-huong.html">Thử mô phỏng ngay &rarr;</a>
+          <a class="btn btn--ghost-light" href="cay-va-vat-lieu.html">Tìm hiểu vật liệu cháy</a>
+        </div>
+
+        <div class="hero-stats" aria-label="Bốn mốc thông tin đáng chú ý">
+          <div class="hero-stat">
+            <div class="hero-stat__value">30-30-30</div>
+            <div class="hero-stat__label">Quy tắc kinh nghiệm cảnh báo nguy cơ cao: &gt;30°C, độ ẩm &lt;30%, gió &gt;30 km/h</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat__value">×2 mỗi +10°</div>
+            <div class="hero-stat__label">Quy tắc kinh nghiệm: tốc độ lửa lan dốc lên tăng gấp đôi mỗi 10° độ dốc</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat__value" data-count="5" data-suffix=" cấp (I–V)">5 cấp (I–V)</div>
+            <div class="hero-stat__label">Hệ thống dự báo cháy rừng Việt Nam theo chỉ số Nesterov <span class="cite"><a href="ve-du-an.html#ref-4">[4]</a><a href="ve-du-an.html#ref-5">[5]</a></span></div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat__value" data-count="114">114</div>
+            <div class="hero-stat__label">Đường dây nóng báo cháy khẩn cấp toàn quốc tại Việt Nam</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Đoạn 1: Cháy rừng bắt đầu như thế nào (SVG trái / Chữ phải) -->
+    <section class="section reveal" aria-labelledby="sec-start-title">
+      <div class="container">
+        <div class="split-grid">
+          <div class="split-grid__media frame-box">
+            <svg viewBox="0 0 420 300" width="420" height="300" role="img" aria-label="Sơ đồ Tam giác cháy gồm ba cạnh: Nhiên liệu, Nguồn nhiệt và Oxy">
+              <rect x="8" y="8" width="404" height="284" fill="#F8F6EF" stroke="#C9D1C9" stroke-width="1"/>
+              <!-- Tam giác chính -->
+              <polygon points="210,48 92,232 328,232" fill="#FFFDF7" stroke="#1F4632" stroke-width="2.5" stroke-linejoin="round"/>
+              <!-- Đốm lửa trung tâm -->
+              <path d="M210 122 C222 140, 234 152, 231 171 C228 184, 220 192, 210 192 C200 192, 191 183, 189 170 C187 156, 198 144, 201 135 C204 142, 209 144, 210 122 Z" fill="#E3A33B" stroke="#C8572B" stroke-width="2"/>
+              <path d="M210 148 C216 157, 220 164, 219 173 C218 180, 214 184, 210 184 C205 184, 202 179, 201 173 C200 166, 206 160, 210 148 Z" fill="#C8572B"/>
+              <!-- Nhãn 3 cạnh -->
+              <rect x="148" y="20" width="124" height="28" rx="2" fill="#1F4632"/>
+              <text x="210" y="39" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">NGUỒN NHIỆT</text>
+
+              <rect x="26" y="242" width="136" height="30" rx="2" fill="#FFFDF7" stroke="#1F4632" stroke-width="1.5"/>
+              <text x="94" y="261" text-anchor="middle" fill="#1F4632" font-size="13" font-weight="700">NHIÊN LIỆU (Lá, cỏ)</text>
+
+              <rect x="256" y="242" width="138" height="30" rx="2" fill="#FFFDF7" stroke="#1F4632" stroke-width="1.5"/>
+              <text x="325" y="261" text-anchor="middle" fill="#1F4632" font-size="13" font-weight="700">OXY (Không khí)</text>
+            </svg>
+          </div>
+
+          <div class="split-grid__body">
+            <span class="section-kicker">Phần 1 · Khởi phát đám cháy</span>
+            <h2 id="sec-start-title" class="section-title">Cháy rừng bắt đầu như thế nào?</h2>
+            <p>
+              Một đám cháy rừng chỉ bùng phát khi hội tụ đủ cả ba yếu tố của
+              <button type="button" class="term" data-term="tam-giac-chay">tam giác cháy</button>:
+              <strong><button type="button" class="term" data-term="vat-lieu-chay">nhiên liệu</button></strong> (lá rụng, cỏ khô, cành cây),
+              <strong>oxy</strong> trong không khí và <strong>nguồn nhiệt</strong> đủ lớn để vật liệu bắt lửa.
+            </p>
+            <ul>
+              <li><strong>Nguồn lửa do con người (nguyên nhân phổ biến nhất):</strong> đốt nương rẫy hoặc đốt <button type="button" class="term" data-term="thuc-bi">thực bì</button> thiếu kiểm soát, đốt rác gần bìa rừng, nấu nướng – đốt lửa trại không dập tắt kỹ, vứt tàn thuốc còn cháy.</li>
+              <li><strong>Nguồn lửa tự nhiên:</strong> tia sét đánh trúng thân cây khô hoặc đá va chạm trong điều kiện hạn hán kéo dài.</li>
+              <li><strong>Điều kiện nền:</strong> nắng nóng nhiều ngày làm cỏ và lớp <button type="button" class="term" data-term="tham-muc">thảm mục</button> mất nước, dễ bén cháy chỉ từ một tàn lửa nhỏ.</li>
+            </ul>
+            <div class="note-box">
+              <p class="note-box__title">Ghi nhớ</p>
+              <p>Để ngăn cháy rừng từ gốc, chỉ cần phá vỡ một cạnh của tam giác cháy: kiểm soát nguồn nhiệt (không dùng lửa bừa bãi) hoặc giảm bớt nhiên liệu dễ cháy dưới tán rừng.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Đoạn 2: Lửa lan rộng như thế nào (Chữ trái / SVG phải) -->
+    <section class="section reveal" aria-labelledby="sec-spread-title">
+      <div class="container">
+        <div class="split-grid split-grid--reverse">
+          <div class="split-grid__media frame-box">
+            <svg viewBox="0 0 420 300" width="420" height="300" role="img" aria-label="Sơ đồ Tam giác hành vi cháy gồm Nhiên liệu, Thời tiết và Địa hình cùng hướng gió đẩy lửa lên dốc">
+              <rect x="8" y="8" width="404" height="284" fill="#F8F6EF" stroke="#C9D1C9" stroke-width="1"/>
+              <!-- Tam giác hành vi cháy -->
+              <polygon points="150,48 42,226 258,226" fill="#FFFDF7" stroke="#2B3F33" stroke-width="2.2" stroke-linejoin="round"/>
+              <text x="150" y="148" text-anchor="middle" fill="#1F4632" font-size="13" font-weight="700">HÀNH VI</text>
+              <text x="150" y="166" text-anchor="middle" fill="#1F4632" font-size="13" font-weight="700">ĐÁM CHÁY</text>
+              <text x="150" y="185" text-anchor="middle" fill="#5B6660" font-size="11">(tốc độ &amp; cường độ)</text>
+
+              <rect x="88" y="20" width="124" height="26" rx="2" fill="#1F4632"/>
+              <text x="150" y="38" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">THỜI TIẾT</text>
+
+              <rect x="20" y="236" width="110" height="26" rx="2" fill="#FFFDF7" stroke="#1F4632" stroke-width="1.4"/>
+              <text x="75" y="253" text-anchor="middle" fill="#1F4632" font-size="12" font-weight="700">NHIÊN LIỆU</text>
+
+              <rect x="172" y="236" width="106" height="26" rx="2" fill="#FFFDF7" stroke="#1F4632" stroke-width="1.4"/>
+              <text x="225" y="253" text-anchor="middle" fill="#1F4632" font-size="12" font-weight="700">ĐỊA HÌNH</text>
+
+              <!-- Minh họa gió & dốc lên ở góc phải -->
+              <line x1="274" y1="226" x2="394" y2="122" stroke="#1F4632" stroke-width="2.2"/>
+              <path d="M286 122 C312 122, 326 112, 344 112" fill="none" stroke="#3E6B52" stroke-width="2" stroke-linecap="round"/>
+              <polygon points="344,107 356,112 344,117" fill="#3E6B52"/>
+              <path d="M278 144 C306 144, 320 134, 338 134" fill="none" stroke="#3E6B52" stroke-width="2" stroke-linecap="round"/>
+              <polygon points="338,129 350,134 338,139" fill="#3E6B52"/>
+              <text x="316" y="96" text-anchor="middle" fill="#1F4632" font-size="11" font-weight="700">Gió &amp; nhiệt sấy nóng</text>
+
+              <!-- Lửa nghiêng theo dốc -->
+              <path d="M312 192 C320 174, 338 160, 356 150 C347 168, 344 179, 335 190 Z" fill="#C8572B"/>
+              <text x="344" y="246" text-anchor="middle" fill="#5B6660" font-size="11">Dốc lên lan nhanh hơn</text>
+            </svg>
+          </div>
+
+          <div class="split-grid__body">
+            <span class="section-kicker">Phần 2 · Cơ chế lan truyền</span>
+            <h2 id="sec-spread-title" class="section-title">Lửa lan rộng như thế nào?</h2>
+            <p>
+              Sau khi đã bén lửa, tốc độ và hướng lan của đám cháy do
+              <button type="button" class="term" data-term="tam-giac-hanh-vi-chay">tam giác hành vi cháy</button>
+              chi phối: <strong>Nhiên liệu – Thời tiết – Địa hình</strong> <span class="cite"><a href="ve-du-an.html#ref-1">[1]</a></span>.
+            </p>
+            <ul>
+              <li><strong>Gió (yếu tố thời tiết mạnh nhất <span class="cite"><a href="ve-du-an.html#ref-1">[1]</a></span>):</strong> cấp thêm oxy cho ngọn lửa, đẩy nghiêng cột lửa để làm khô và sấy nóng trước lớp vật liệu phía xuôi gió, đồng thời có thể thổi tàn lửa bay xa.</li>
+              <li><strong>Nhiệt độ &amp; độ ẩm:</strong> trời càng nóng và <button type="button" class="term" data-term="do-am-khong-khi">độ ẩm không khí</button> càng thấp, không khí càng hút nước nhanh từ lá rụng, làm giảm <button type="button" class="term" data-term="do-am-vat-lieu">độ ẩm vật liệu</button> <span class="cite"><a href="ve-du-an.html#ref-1">[1]</a><a href="ve-du-an.html#ref-2">[2]</a></span>. Hai đại lượng này khác nhau: không khí có thể vừa hanh khô nhưng lớp lá dày dưới tán vẫn cần thời gian mới mất ẩm.</li>
+              <li><strong>Quy tắc kinh nghiệm “30-30-30”:</strong> trong ngành chữa cháy rừng, khi nhiệt độ &gt; 30°C, độ ẩm không khí &lt; 30% và gió &gt; 30 km/h cùng lúc, nguy cơ cháy bùng phát dữ dội rất cao.</li>
+              <li><strong>Địa hình dốc lên:</strong> ngọn lửa áp sát hơn vào lớp cỏ lá nằm ở phía trên sườn dốc, truyền nhiệt đối lưu và bức xạ mạnh để sấy khô nhanh vật liệu phía trước <span class="cite"><a href="ve-du-an.html#ref-1">[1]</a></span>. Theo quy tắc kinh nghiệm trong ngành chữa cháy rừng, tốc độ lan dốc lên tăng khoảng gấp đôi mỗi khi độ dốc tăng thêm 10°.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Đoạn 3: Trả lời câu hỏi trung tâm — Cháy mặt đất vs. Cháy tán -->
+    <section class="section section--highlight reveal" aria-labelledby="sec-central-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Phần 3 · Trả lời câu hỏi trung tâm</span>
+          <h2 id="sec-central-title" class="section-title">Vì sao có đám cháy chỉ ở lớp lá dưới đất, nhưng có đám lan lên cả tán cây?</h2>
+          <p class="section-lead">
+            Đám cháy rừng không giống nhau ở mọi khu rừng. Mức độ nguy hiểm phụ thuộc vào kiểu cháy và sự tồn tại của
+            <strong><button type="button" class="term" data-term="thang-nhien-lieu">thang nhiên liệu</button></strong> nối giữa mặt đất với tầng tán <span class="cite"><a href="ve-du-an.html#ref-2">[2]</a></span>.
+          </p>
+        </div>
+
+        <!-- Phân biệt 3 kiểu cháy -->
+        <div class="grid-3">
+          <article class="fire-type-card">
+            <span class="fire-type-card__tag">Kiểu 1 · Dưới mặt đất</span>
+            <h3 class="card__title"><button type="button" class="term" data-term="chay-ngam">Cháy ngầm</button></h3>
+            <p>Xảy ra bên dưới lớp bề mặt trong tầng mùn dày, rễ mục hoặc đất than bùn. Ngọn lửa gần như không nhìn thấy, cháy âm ỉ chậm nhưng giữ nhiệt rất lâu và khó dập triệt để <span class="cite"><a href="ve-du-an.html#ref-2">[2]</a></span>.</p>
+          </article>
+
+          <article class="fire-type-card fire-type-card--surface">
+            <span class="fire-type-card__tag">Kiểu 2 · Tầng sát đất</span>
+            <h3 class="card__title"><button type="button" class="term" data-term="chay-mat-dat">Cháy mặt đất</button></h3>
+            <p>Đốt cháy lớp cỏ khô, lá rụng, cành nhỏ và bụi thấp sát mặt đất <span class="cite"><a href="ve-du-an.html#ref-2">[2]</a></span>. Nếu thân cây cao sạch cành thấp và không có cầu nối, lửa đi qua lớp lá dưới chân rồi giữ lại tầng tán phía trên.</p>
+          </article>
+
+          <article class="fire-type-card fire-type-card--crown">
+            <span class="fire-type-card__tag">Kiểu 3 · Tầng tán trên cao</span>
+            <h3 class="card__title"><button type="button" class="term" data-term="chay-tan">Cháy tán</button></h3>
+            <p>Lửa bén lên tầng ngọn và nhảy trực tiếp từ tán cây này sang tán cây khác <span class="cite"><a href="ve-du-an.html#ref-2">[2]</a></span>. Đây là dạng cháy dữ dội nhất, lan rất nhanh theo gió mạnh và gây thiệt hại nặng nề cho hệ sinh thái rừng.</p>
+          </article>
+        </div>
+
+        <!-- Minh họa SVG 3 tầng rừng có animation khi cuộn tới -->
+        <div id="forest-cross-section" class="cross-section-wrap has-ladder reveal">
+          <div class="cross-section-toolbar">
+            <div>
+              <strong>Minh họa mặt cắt 3 tầng rừng &amp; vai trò “thang nhiên liệu”</strong>
+              <p id="cross-section-status" style="margin:4px 0 0; font-size:0.88rem; color:var(--muted);">
+                Trạng thái: Có cây bụi và cành thấp làm thang nhiên liệu → lửa mặt đất leo thẳng lên cháy tán cây.
+              </p>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button type="button" id="btn-cross-ladder" class="btn btn--sm is-active" aria-pressed="true">Có thang nhiên liệu</button>
+              <button type="button" id="btn-cross-noladder" class="btn btn--sm" aria-pressed="false">Đã tỉa cành (không thang)</button>
+              <button type="button" id="btn-cross-replay" class="btn btn--sm">Xem lại</button>
+            </div>
+          </div>
+
+          <svg class="cross-section-svg" viewBox="0 0 760 320" width="760" height="320" role="img" aria-label="Mặt cắt 3 tầng rừng: Tầng mặt đất, Tầng thang nhiên liệu ở giữa và Tầng tán cây phía trên">
+            <!-- Đường phân tầng -->
+            <line x1="20" y1="265" x2="740" y2="265" stroke="#2B3F33" stroke-width="2"/>
+            <line x1="20" y1="155" x2="740" y2="155" stroke="#C9D1C9" stroke-width="1" stroke-dasharray="5 5"/>
+            <line x1="20" y1="220" x2="740" y2="220" stroke="#C9D1C9" stroke-width="1" stroke-dasharray="5 5"/>
+
+            <!-- Nhãn 3 tầng bên trái -->
+            <text x="24" y="50" fill="#1F4632" font-size="13" font-weight="700">TẦNG 3: TÁN CÂY CAO</text>
+            <text x="24" y="192" fill="#1F4632" font-size="13" font-weight="700">TẦNG 2: THANG NHIÊN LIỆU</text>
+            <text x="24" y="210" fill="#5B6660" font-size="11">(cây bụi, cây non, cành thấp, vỏ bong)</text>
+            <text x="24" y="255" fill="#1F4632" font-size="13" font-weight="700">TẦNG 1: LỚP LÁ &amp; CỎ MẶT ĐẤT</text>
+
+            <!-- Lớp lá mặt đất -->
+            <path d="M240 265 Q280 256 320 263 Q370 255 420 264 Q490 256 560 263 Q620 257 700 265" fill="none" stroke="#8A6F49" stroke-width="4" stroke-linecap="round"/>
+
+            <!-- Thân cây chính 1 & 2 -->
+            <rect x="405" y="110" width="16" height="155" fill="#FFFDF7" stroke="#1F4632" stroke-width="2"/>
+            <rect x="595" y="102" width="18" height="163" fill="#FFFDF7" stroke="#1F4632" stroke-width="2"/>
+
+            <!-- Tán cây nét mảnh -->
+            <polygon points="413,26 346,120 480,120" fill="#E7EFEA" stroke="#1F4632" stroke-width="2.2" stroke-linejoin="round"/>
+            <polygon points="413,56 334,148 492,148" fill="#E7EFEA" stroke="#1F4632" stroke-width="2.2" stroke-linejoin="round"/>
+            <polygon points="604,22 534,116 674,116" fill="#E7EFEA" stroke="#1F4632" stroke-width="2.2" stroke-linejoin="round"/>
+            <polygon points="604,54 522,146 686,146" fill="#E7EFEA" stroke="#1F4632" stroke-width="2.2" stroke-linejoin="round"/>
+
+            <!-- Tầng thang nhiên liệu (ẩn khi chọn Không thang) -->
+            <g class="svg-ladder-group">
+              <line x1="405" y1="184" x2="365" y2="196" stroke="#1F4632" stroke-width="2.2"/>
+              <line x1="421" y1="172" x2="462" y2="184" stroke="#1F4632" stroke-width="2.2"/>
+              <line x1="405" y1="210" x2="372" y2="220" stroke="#1F4632" stroke-width="2"/>
+              <!-- Cây bụi / cây non dưới gốc -->
+              <path d="M352 265 L352 204 M352 232 L334 218 M352 224 L370 210 M468 265 L468 198 M468 228 L488 214" stroke="#3E6B52" stroke-width="2.2" stroke-linecap="round"/>
+              <ellipse cx="352" cy="212" rx="28" ry="20" fill="#DDE9DF" stroke="#3E6B52" stroke-width="1.5"/>
+              <ellipse cx="472" cy="216" rx="26" ry="18" fill="#DDE9DF" stroke="#3E6B52" stroke-width="1.5"/>
+            </g>
+
+            <!-- Huy hiệu khi đã cắt thang nhiên liệu -->
+            <g class="svg-no-ladder-badge">
+              <rect x="330" y="176" width="186" height="32" rx="2" fill="#E7EFEA" stroke="#1F4632" stroke-width="1.5"/>
+              <text x="423" y="196" text-anchor="middle" fill="#1F4632" font-size="12" font-weight="700">Khoảng trống an toàn — Lửa bị chặn</text>
+            </g>
+
+            <!-- Ngọn lửa mặt đất (lan ngang) -->
+            <g class="svg-surface-fire">
+              <path d="M250 264 C256 244, 268 238, 272 252 C280 232, 294 230, 300 248 C308 232, 322 232, 326 250 C334 234, 350 232, 356 250 C366 232, 382 234, 388 250 C398 234, 414 234, 422 252 C432 236, 448 236, 456 252 C466 238, 480 242, 488 264 Z" fill="#E3A33B" stroke="#C8572B" stroke-width="1.8"/>
+            </g>
+
+            <!-- Ngọn lửa leo theo thang nhiên liệu -->
+            <g class="svg-ladder-flame">
+              <path d="M376 248 C382 222, 398 198, 405 170 C412 192, 424 186, 434 162 C442 186, 448 216, 446 246 Z" fill="#E3A33B" stroke="#C8572B" stroke-width="2"/>
+              <path d="M394 238 C398 214, 408 196, 414 180 C420 198, 428 212, 428 238 Z" fill="#C8572B"/>
+            </g>
+
+            <!-- Ngọn lửa bùng ở tầng tán -->
+            <g class="svg-crown-flame">
+              <path d="M366 132 C372 98, 396 64, 414 38 C428 66, 452 90, 464 132 C440 124, 428 136, 414 128 C398 138, 384 126, 366 132 Z" fill="#C8572B" fill-opacity="0.88" stroke="#9B2C1F" stroke-width="2"/>
+              <path d="M548 122 C562 96, 586 72, 604 46 C618 74, 640 94, 652 124 C630 116, 616 128, 602 120 C584 128, 568 118, 548 122 Z" fill="#C8572B" fill-opacity="0.84" stroke="#9B2C1F" stroke-width="2"/>
+              <path d="M474 88 C504 78, 524 78, 552 86" fill="none" stroke="#C8572B" stroke-width="2.2" stroke-dasharray="6 4"/>
+              <polygon points="550,81 562,88 548,92" fill="#C8572B"/>
+              <text x="514" y="68" text-anchor="middle" fill="#9B2C1F" font-size="11" font-weight="700">Lan xuyên tán</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="grid-2" style="margin-top:22px;">
+          <div class="card">
+            <h3 class="card__title">5 yếu tố đẩy cháy mặt đất chuyển thành cháy tán</h3>
+            <ul>
+              <li><strong>Có <button type="button" class="term" data-term="thang-nhien-lieu">thang nhiên liệu</button>:</strong> cây bụi cao, cây non, cành khô thấp, dây leo hoặc dải vỏ cây bong nối liền tầng đất với tán trên cao <span class="cite"><a href="ve-du-an.html#ref-2">[2]</a></span>.</li>
+              <li><strong>Lớp vật liệu mặt đất dày và liên tục:</strong> đủ nhiệt lượng duy trì ngọn lửa cao và lâu.</li>
+              <li><strong>Độ ẩm vật liệu thấp:</strong> lá và cành nhỏ khô kiệt bén cháy gần như tức thì.</li>
+              <li><strong>Gió mạnh &amp; địa hình dốc lên:</strong> bẻ nghiêng ngọn lửa và thổi nhiệt lên cao.</li>
+              <li><strong>Tán cây khép kín &amp; giàu <button type="button" class="term" data-term="nhua-tinh-dau-de-chay">nhựa/tinh dầu</button>:</strong> như thông hoặc bạch đàn khiến ngọn lửa bùng mạnh và truyền sang tán kề bên <span class="cite"><a href="ve-du-an.html#ref-1">[1]</a></span>.</li>
+            </ul>
+          </div>
+
+          <div class="note-box" style="margin-top:0; display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <p class="note-box__title">Ghi nhớ cốt lõi</p>
+              <ul>
+                <li>Lớp lá rụng dưới đất quyết định đám cháy có bắt đầu và lan trên mặt đất hay không.</li>
+                <li>Tầng trung gian (“thang nhiên liệu”) là cầu nối quyết định lửa có leo lên tán cây hay không.</li>
+                <li>Tỉa bỏ cành khô thấp và dọn thực bì định kỳ là cách hiệu quả để giữ đám cháy không leo lên tán.</li>
+              </ul>
+            </div>
+            <div style="margin-top:14px;">
+              <a class="btn btn--ember" href="thu-tinh-huong.html?mode=ab&amp;preset=ladder">Chạy thử kịch bản Thang nhiên liệu (A/B) &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Đoạn 4: Phòng tránh cháy rừng (Chữ trái / Ảnh bien-canh-bao-chay.jpeg phải) -->
+    <section class="section reveal" aria-labelledby="sec-prevent-title">
+      <div class="container">
+        <div class="split-grid split-grid--reverse">
+          <div class="split-grid__media frame-box">
+            <img src="assets/images/bien-canh-bao-chay.jpeg" width="1400" height="1050" loading="lazy" alt="Biển cảnh báo nguy cơ cháy rừng hình bán nguyệt chia các mức nguy cơ và quy định cấm đốt lửa trong mùa khô">
+          </div>
+
+          <div class="split-grid__body">
+            <span class="section-kicker">Phần 4 · Phòng tránh &amp; Ứng phó</span>
+            <h2 id="sec-prevent-title" class="section-title">Phòng tránh cháy rừng từ cá nhân đến cộng đồng</h2>
+            <ul>
+              <li><strong>Giảm vật liệu cháy:</strong> thu dọn <button type="button" class="term" data-term="thuc-bi">thực bì</button> khô, hoặc áp dụng kỹ thuật <button type="button" class="term" data-term="dot-truoc-co-kiem-soat">đốt trước có kiểm soát</button> đúng quy trình an toàn <span class="cite"><a href="ve-du-an.html#ref-6">[6]</a><a href="ve-du-an.html#ref-7">[7]</a></span>.</li>
+              <li><strong>Ngắt cầu nối cháy lan:</strong> xây dựng <button type="button" class="term" data-term="duong-bang-can-lua">đường băng cản lửa</button> chia lô rừng và tỉa cành thấp để cắt <button type="button" class="term" data-term="thang-nhien-lieu">thang nhiên liệu</button>.</li>
+              <li><strong>Quản lý nguồn lửa mùa khô:</strong> không mang chất dễ cháy, không đốt nương rẫy hay đốt lửa trại bừa bãi theo quy định của Luật Lâm nghiệp 2017 <span class="cite"><a href="ve-du-an.html#ref-3">[3]</a></span>.</li>
+              <li><strong>Theo dõi <button type="button" class="term" data-term="cap-du-bao-chay-rung">cấp dự báo cháy rừng</button> và báo tin kịp thời:</strong> gọi ngay <strong>114</strong>, báo kiểm lâm hoặc chính quyền địa phương ngay khi phát hiện khói/cháy.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Bảng 5 cấp dự báo cháy rừng của Việt Nam -->
+        <div style="margin-top:28px;">
+          <h3 class="card__title">5 cấp dự báo cháy rừng tại Việt Nam (theo Nghị định 156/2018/NĐ-CP &amp; chỉ số Nesterov) <span class="cite"><a href="ve-du-an.html#ref-4">[4]</a><a href="ve-du-an.html#ref-5">[5]</a></span></h3>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Cấp dự báo</th>
+                  <th scope="col">Mức độ nguy cơ</th>
+                  <th scope="col">Ngưỡng chỉ số Nesterov (P)</th>
+                  <th scope="col">Khuyến cáo hành động</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Cấp I</th>
+                  <td>Thấp</td>
+                  <td>&lt; 1.000</td>
+                  <td>Ít có khả năng cháy rừng; duy trì trực quan sát và nhắc nhở phòng ngừa thường xuyên.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Cấp II</th>
+                  <td>Trung bình</td>
+                  <td>1.001 – 2.500</td>
+                  <td>Có khả năng xảy ra cháy ở lớp cỏ/lá khô mỏng; hạn chế đốt dọn không có người trực.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Cấp III</th>
+                  <td>Cao</td>
+                  <td>2.501 – 5.000</td>
+                  <td>Thời tiết hanh khô kéo dài, dễ xảy ra cháy rừng; tăng cường tuần tra, kiểm soát lửa.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Cấp IV</th>
+                  <td>Nguy hiểm (Rất cao)</td>
+                  <td>5.001 – 10.000</td>
+                  <td>Lớp phủ khô rất nhạy lửa; cấm đốt nương rẫy, đốt thực bì và huy động trực 24/24 giờ.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Cấp V</th>
+                  <td>Cực kỳ nguy hiểm</td>
+                  <td>&gt; 10.000</td>
+                  <td>Nguy cơ cháy lớn và lan nhanh trên diện rộng; cấm tuyệt đối mọi hành vi dùng lửa trong/ven rừng.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Checklist phòng cháy -->
+    <section id="checklist-section" class="section section--highlight reveal" aria-labelledby="checklist-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Thực hành ngay · Tự kiểm tra</span>
+          <h2 id="checklist-title" class="section-title">Checklist phòng tránh cháy rừng</h2>
+          <p class="section-lead">Tích chọn những việc bạn hoặc gia đình đã thực hiện. Trạng thái được lưu tự động trên trình duyệt và có thể in ra để dán hoặc mang theo.</p>
+        </div>
+
+        <div id="checklist-app" class="checklist-shell">
+          <div class="card">
+            <div class="tab-bar" role="tablist" aria-label="Đối tượng thực hành checklist">
+              <button type="button" id="tab-resident" class="tab-btn" role="tab" aria-selected="true" aria-controls="checklist-list">Cho người dân sống gần rừng</button>
+              <button type="button" id="tab-student" class="tab-btn" role="tab" aria-selected="false" aria-controls="checklist-list">Cho học sinh khi đi dã ngoại / cắm trại</button>
+            </div>
+
+            <div class="progress-wrap">
+              <div class="progress-header">
+                <span id="checklist-progress-label" aria-live="polite">Bạn đã sẵn sàng 0% (0/8 mục)</span>
+              </div>
+              <div class="progress-track">
+                <div id="checklist-progress-bar" class="progress-fill" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+              </div>
+            </div>
+
+            <ul id="checklist-list" class="checklist-items" role="tabpanel" aria-labelledby="tab-resident"></ul>
+
+            <div class="checklist-actions">
+              <button type="button" id="checklist-reset" class="btn btn--sm">Đặt lại</button>
+              <button type="button" id="checklist-print" class="btn btn--primary btn--sm">In checklist</button>
+            </div>
+          </div>
+
+          <aside class="emergency-card" aria-labelledby="emergency-title">
+            <h3 id="emergency-title" class="card__title" style="color:var(--danger);">Khi phát hiện cháy rừng</h3>
+            <div class="emergency-card__number" aria-label="Số điện thoại báo cháy 114">Gọi 114</div>
+            <ol style="padding-left:20px; margin:0;">
+              <li><strong>Giữ khoảng cách an toàn:</strong> không tự ý lao vào đám cháy lớn; di chuyển ngược hướng gió và tránh chạy lên dốc đứng phía trước mặt lửa.</li>
+              <li><strong>Báo tin khẩn cấp:</strong> gọi ngay <strong>114</strong>, báo lực lượng Kiểm lâm, Công an hoặc UBND xã/phường gần nhất kèm vị trí cụ thể.</li>
+              <li><strong>Cung cấp thông tin rõ ràng:</strong> đám cháy đang ở lớp lá mặt đất hay đã bén lên tán cây, hướng gió thổi và gần khu dân cư nào.</li>
+              <li><strong>Chỉ hỗ trợ dập lửa nhỏ khi có người lớn &amp; phương tiện an toàn:</strong> ưu tiên bảo vệ tính mạng con người trước hết.</li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Khối điều hướng cuối trang (3 thẻ dẫn sang 3 trang còn lại) -->
+    <section class="section reveal" aria-labelledby="next-nav-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Khám phá tiếp</span>
+          <h2 id="next-nav-title" class="section-title">Các phần tiếp theo của dự án</h2>
+        </div>
+
+        <div class="next-links">
+          <a class="next-card" href="cay-va-vat-lieu.html">
+            <div>
+              <h3 class="next-card__title">Cây và vật liệu cháy</h3>
+              <p>Đối chiếu rừng thông, bạch đàn, keo cùng vai trò của cỏ khô, lá khô, cành khô và thử nghiệm Rời rạc vs. Liền mạch.</p>
+            </div>
+            <span class="next-card__cta">Xem bảng so sánh &rarr;</span>
+          </a>
+
+          <a class="next-card" href="thu-tinh-huong.html">
+            <div>
+              <h3 class="next-card__title">Thử tình huống (Mô phỏng)</h3>
+              <p>Tự điều chỉnh nhiệt độ, độ ẩm không khí, gió, lớp lá và chạy so sánh A/B đồng bộ theo nguyên tắc chỉ đổi 1 yếu tố.</p>
+            </div>
+            <span class="next-card__cta">Mở phòng thí nghiệm &rarr;</span>
+          </a>
+
+          <a class="next-card" href="ve-du-an.html">
+            <div>
+              <h3 class="next-card__title">Về dự án &amp; Tài liệu</h3>
+              <p>Tìm hiểu quy trình thực hiện của nhóm 12 Tin LN, tra cứu bảng thuật ngữ A–Z và danh sách 7 tài liệu tham khảo chính thức.</p>
+            </div>
+            <span class="next-card__cta">Xem hồ sơ dự án &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2>Tìm hiểu cháy rừng và cách phòng tránh</h2>
+          <p>Sản phẩm học tập môn Công nghệ 12 (STEM) · Trường Phổ thông Năng khiếu (ĐHQG-HCM) – Lớp 12 Tin LN · Năm học 2026–2027.</p>
+        </div>
+        <div>
+          <h3>Nhóm thực hiện</h3>
+          <ul>
+            <li>Phan Tiến Anh — Thiết kế &amp; xây dựng website</li>
+            <li>Nguyễn Văn Minh Nhật — Chuẩn bị nội dung</li>
+            <li>Ninh Đăng Khôi — Chuẩn bị nội dung</li>
+            <li>Tạ Minh Trí — Thuyết trình &amp; giới thiệu website</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Điều hướng nhanh</h3>
+          <ul>
+            <li><a href="index.html">Trang chủ</a></li>
+            <li><a href="cay-va-vat-lieu.html">Cây và vật liệu cháy</a></li>
+            <li><a href="thu-tinh-huong.html">Thử tình huống</a></li>
+            <li><a href="ve-du-an.html">Về dự án</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Trường Phổ thông Năng khiếu – Lớp 12 Tin LN · Năm học 2026–2027</span>
+        <span>Nội dung mang tính giáo dục, thông số mô phỏng là giả định.</span>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" id="back-to-top" class="back-to-top" aria-label="Lên đầu trang" title="Lên đầu trang">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"/>
+    </svg>
+  </button>
+</body>
+</html>
